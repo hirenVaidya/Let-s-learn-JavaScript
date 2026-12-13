@@ -3,64 +3,73 @@
     </head>
     <body>
         <p>Rock Paper Scissors</p>
+        
         <button onclick="
-            let computerMove = pickComputerMove();
-            let result = '';
-            if (computerMove === 'Rock'){
-                result = 'both are Tie';
-            }
-            else if (computerMove === 'Paper'){
-                result = 'Lose';
-            }
-            else if (computerMove === 'Scissors'){
-                result = 'Win';
-            }
-            console.log(result);
-            alert(`You played Rock, Computer played ${computerMove}. You ${result}`);
-
+           playGame('Rock');
         ">Rock</button>
         <button onclick="
-        let computerMove = pickComputerMove();
-        if (computerMove === 'Rock'){
-            result = 'Win';
-        }
-        else if (computerMove == 'paper'){
-            result = 'Tie';
-        }
-        else if (computerMove === 'Scissors'){
-            result = 'Lose';
-        }
-        alert(` You playeed Paper, Computer played ${computerMove} . You ${result}`);
-        // ">Paper</button>
-        
+            playGame('Paper');
+         ">Paper</button>
         <button  onclick="
-        let computerMove = pickComputerMove();
-        if (computerMove === 'Rock'){
-            result = 'Lose';
-        }
-        else if (computerMove == 'paper'){
-            result = 'Win';
-        }
-        else if (computerMove === 'Scissors'){
-            result = 'Tie';
-        }
-        alert(` You playeed Scissors, Computer played ${computerMove} . You ${result}`);
+            playGame ('Scissors');
          ">Scissors</button>
-        <script>
-            function pickComputerMove (){
-                const ramdomNumber = Math.random();
-                if (ramdomNumber >= 0 &&  ramdomNumber < 1/3 ){
-                    computerMove = 'Rock';
-                }
-                else if (ramdomNumber >= 1/3 && ramdomNumber < 2/3){
-                    computerMove = 'Paper';
-                }
-                else if (ramdomNumber >= 2/3 && ramdomNumber < 1){
-                    computerMove = 'Scissors';
-                }
-                return computerMove;
 
+        <script>
+            function playGame(playerMove){
+                let computerMove = pickComputerMove();
+                    if (playerMove === 'Scissors'){   // scissors logic 
+                            if (computerMove === 'Rock'){
+                                result = 'Lose';
+                            }
+                            else if (computerMove == 'Paper'){
+                                result = 'Win';
+                            }
+                            else if (computerMove === 'Scissors'){
+                                result = 'Tie';
+                            }
+                            alert(` You playeed ${playerMove}, Computer played ${computerMove} . You ${result}`);
+                    }
+                    else if (playerMove === 'Rock'){  // rock logic
+                        if (computerMove === 'Rock'){
+                            result = 'Tie';
+                        }
+                        else if (computerMove == 'Paper'){
+                            result = 'Lose';
+                        }
+                        else if (computerMove === 'Scissors'){
+                            result = 'Win';
+                        }
+                        alert(` You playeed ${playerMove}, Computer played ${computerMove} . You ${result}`);
+                    }
+                    else if (playerMove === 'Paper'){     // paper logic
+                        if (computerMove === 'Rock'){
+                            result = 'Win';
+                        }
+                        else if (computerMove == 'Paper'){
+                            result = 'Tie';
+                        }
+                        else if (computerMove === 'Scissors'){
+                            result = 'Lose';
+                        }
+                        alert(` You playeed ${playerMove}, Computer played ${computerMove} . You ${result}`);
+                    }
             }
+
+                function pickComputerMove (){
+                    const ramdomNumber = Math.random();
+                    if (ramdomNumber >= 0 &&  ramdomNumber < 1/3 ){
+                        computerMove = 'Rock';
+                    }
+                    else if (ramdomNumber >= 1/3 && ramdomNumber < 2/3){
+                        computerMove = 'Paper';
+                    }
+                    else if (ramdomNumber >= 2/3 && ramdomNumber < 1){
+                        computerMove = 'Scissors';
+                    }
+                    return computerMove;
+
+                }
+            
         
             
         function CalculateTax(cost, TaxPercent = 0.1){

@@ -27,13 +27,21 @@
            const product = {
              name : 'shirt',
              'deliver-time' : '1day',
-             rate : 4.5,
-             count : 87
+             rating:{
+                rate : 4.5,
+                count : 87
+             },
+             fun: function1(){
+                console.log('function inside object');
+             }
            }
            console.log(product);
             console.log(product.name);
            console.log(product['name']);
            console.log(product['deliver-time']);
+           console.log(product.rating.rate);
+           console.log(product['rating']);
+
 
 
          </script>

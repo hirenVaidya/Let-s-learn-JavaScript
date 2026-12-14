@@ -24,6 +24,7 @@
             delete product.newProperty;
             console.log(product);
             */
+
            const product = {
              name : 'shirt',
              'deliver-time' : '1day',
@@ -36,14 +37,14 @@
              }
            };
            console.log(product);
-            console.log(product.name);
+           console.log(product.name);
            console.log(product['name']);
            console.log(product['deliver-time']);
            console.log(product.rating.rate);
            console.log(product['rating']);
            product.fun();
 
-
+           console.log(JSON.stringify(product)); // convert object to json string note its json will not have function inside it
 
          </script>
     </body>

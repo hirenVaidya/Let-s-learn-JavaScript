@@ -27,7 +27,6 @@
                             else if (computerMove === 'Scissors'){
                                 result = 'Tie';
                             }
-                            alert(` You playeed ${playerMove}, Computer played ${computerMove} . You ${result}`);
                     }
 
                     else if (playerMove === 'Rock') {  // rock logic
@@ -40,7 +39,6 @@
                         else if (computerMove === 'Scissors'){
                             result = 'Win';
                         }
-                        alert(` You playeed ${playerMove}, Computer played ${computerMove} . You ${result}`);
                     }
 
                     else if (playerMove === 'Paper'){     // paper logic
@@ -53,8 +51,8 @@
                         else if (computerMove === 'Scissors'){
                             result = 'Lose';
                         }
-                        alert(` You playeed ${playerMove}, Computer played ${computerMove} . You ${result}`);
                     }
+                     alert(` You playeed ${playerMove}, Computer played ${computerMove} . You ${result}`);
             }
 
                 function pickComputerMove (){

@@ -25,6 +25,8 @@
                 losses : 0,
                 ties : 0
             };
+
+            console.log(localStorage.getItem('Mesaage'));
         
 
             function playGame(playerMove){
@@ -76,7 +78,8 @@
                     else if (result === 'Tie'){
                         score.ties += 1;
                     }
-                    localstorage.setItem('Message');
+
+                    localStorage.setItem('Message','Hello');
 
                      alert(` You playeed ${playerMove}, Computer played ${computerMove} . You ${result}.
                      Wins: ${score.wins}, Losses: ${score.losses}, Ties: ${score.ties}`);

@@ -26,7 +26,7 @@
                 ties : 0
             };
 
-            console.log(localStorage.getItem('Mesaage'));
+            console.log(localStorage.getItem('score'));
         
 
             function playGame(playerMove){
@@ -79,7 +79,7 @@
                         score.ties += 1;
                     }
 
-                    localStorage.setItem('Message','Hello');
+                    localStorage.setItem('score',JSON.stringify(score));
 
                      alert(` You playeed ${playerMove}, Computer played ${computerMove} . You ${result}.
                      Wins: ${score.wins}, Losses: ${score.losses}, Ties: ${score.ties}`);

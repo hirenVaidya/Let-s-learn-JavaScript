@@ -17,16 +17,20 @@
             score.wins = 0;
             score.losses = 0;
             score.ties = 0;
-            localStorage.removeItem();
+            localStorage.removeItem('score');
          ">Reset Button</button>
 
         <script>
-            const score = JSON.parse(localStorage.getItem('score'))
-            // const score = {
-            //     wins : 0,
-            //     losses : 0,
-            //     ties : 0
-            // };
+            let score = JSON.parse(localStorage.getItem('score'))
+
+            if (score === null){
+                score = {
+                    wins : 0,
+                    losses : 0,
+                    ties : 0
+                };    
+            }
+           
 
             function playGame(playerMove){
                 let computerMove = pickComputerMove();

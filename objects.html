@@ -42,15 +42,15 @@
            console.log(product['deliver-time']);
            console.log(product.rating.rate);
            console.log(product['rating']);
-           product.fun();
+            product.fun();
 
-           console.log( JSON.stringify(product)); // convert object to json string note its json will not have function inside it
+           console.log(typeof JSON.stringify(product)); // convert object to json string note its json will not have function inside it
            
-          JSON.parse(JSON.stringify(product))
+           JSON.parse(JSON.stringify(product))
           
-          const jsonstring = JSON.stringify(product);
+           const jsonstring = JSON.stringify(product);
           
-          console.log(jsonstring);
+           console.log(typeof jsonstring);
          </script>
     </body>
 

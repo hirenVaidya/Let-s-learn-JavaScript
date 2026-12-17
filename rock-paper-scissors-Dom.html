@@ -13,6 +13,9 @@
         <button  onclick="
             playGame ('Scissors');
          ">Scissors</button>
+
+                  <p class = "js-score"></p>
+
           <button  onclick="
             score.wins = 0;
             score.losses = 0;
@@ -20,8 +23,6 @@
             localStorage.removeItem('score');
          ">Reset Button</button>
          
-         <p class = "js-score"></p>
-
         <script>
             let score = JSON.parse(localStorage.getItem('score')) ||  {
                     wins : 0,

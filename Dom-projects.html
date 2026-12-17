@@ -7,17 +7,8 @@
     </head>
 <body>
     <p> Youtube subscribe Button</p>
-    <button  onclick="
-     const buttonElement = document.querySelector('.js-Subscribe-button'); 
-    if(buttonElement.innerHTML === 'Subscribe')
-    {
-        document.querySelector('.js-Subscribe-button').innerHTML = 'Subscribed';
-    }
-    else
-    {
-         document.querySelector('.js-Subscribe-button').innerHTML= 'Subscribe';
-    }" 
-     class = 'js-Subscribe-button'>Subscribe</button> 
+    <button onclick = "Subscribe();"
+    class = 'js-button-subscribe'>Subscribe</button>
     <br>
     <br>
     <br>
@@ -37,9 +28,18 @@
     <br>
     <br>
     <a href="">click version of the Projects</a>
-
-
     <script>
+    function Subscribe(){ 
+         const buttonElement = document.querySelector('.js-button-subscribe').innerText;
+        if (buttonElement === 'Subscribe')
+        {
+            document.querySelector('.js-button-subscribe').innerText = 'Subscribed'
+        }
+        else
+        {
+            document.querySelector('.js-button-subscribe').innerText = 'Subscribe'
+        }
+    }
     </script>     
 <body>
 </html>

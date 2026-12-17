@@ -7,7 +7,17 @@
     </head>
 <body>
     <p> Youtube subscribe Button</p>
-    <button> Subscribed </button>
+    <button  onclick="
+     const buttonElement = document.querySelector('.js-Subscribe-button'); 
+    if(buttonElement.innerHTML === 'Subscribe')
+    {
+        document.querySelector('.js-Subscribe-button').innerHTML = 'Subscribed';
+    }
+    else
+    {
+         document.querySelector('.js-Subscribe-button').innerHTML= 'Subscribe';
+    }" 
+     class = 'js-Subscribe-button'>Subscribe</button> 
     <br>
     <br>
     <br>

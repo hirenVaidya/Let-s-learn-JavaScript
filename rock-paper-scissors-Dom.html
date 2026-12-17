@@ -19,6 +19,8 @@
             score.ties = 0;
             localStorage.removeItem('score');
          ">Reset Button</button>
+         <p> You playeed ${playerMove}, Computer played ${computerMove} . You ${result}.
+                     Wins: ${score.wins}, Losses: ${score.losses}, Ties: ${score.ties}</p>
 
         <script>
             let score = JSON.parse(localStorage.getItem('score')) ||  {
@@ -79,8 +81,7 @@
 
                     localStorage.setItem('score',JSON.stringify(score,));
 
-                     alert(` You playeed ${playerMove}, Computer played ${computerMove} . You ${result}.
-                     Wins: ${score.wins}, Losses: ${score.losses}, Ties: ${score.ties}`);
+                    
             }
 
                 function pickComputerMove (){

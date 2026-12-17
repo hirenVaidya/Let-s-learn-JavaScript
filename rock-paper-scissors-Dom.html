@@ -29,8 +29,10 @@
                     losses : 0,
                     ties : 0
                 };
+               
+                
             document.querySelector('.js-score')
-            .innerHTML =  `Wins: ${score.wins}, Losses: ${score.losses}, Ties: ${score.ties}`;    
+            .innerHTML =  `Wins: ${score.wins}, Losses: ${score.losses}, Ties: ${score.ties}`;   // add a dom function  
                 
 
             function playGame(playerMove){
@@ -86,7 +88,7 @@
                     localStorage.setItem('score',JSON.stringify(score,));
                     
                     document.querySelector('.js-score')
-            .innerHTML =  `Wins: ${score.wins}, Losses: ${score.losses}, Ties: ${score.ties}`;    
+            .innerHTML =  `Wins: ${score.wins}, Losses: ${score.losses}, Ties: ${score.ties}`;     // added a dom function 
                 
                     
             }

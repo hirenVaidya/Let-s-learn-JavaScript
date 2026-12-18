@@ -13,10 +13,16 @@
         <button  onclick="
             playGame ('Scissors');
          ">Scissors</button>
-
+    
+        <P class = "Result"></P>
+        <p class="bothMove"></p>
         <P class="js-score"></P>
 
-          <button  onclick=" resetbutton()
+          <button  onclick="  
+                score.wins = 0;
+                score.losses = 0;
+                score.ties = 0;
+                updatescoreElement(); 
          ">Reset Button</button>
          
         <script>
@@ -25,55 +31,59 @@
                     losses : 0,
                     ties : 0
                 };
-
-               
-               
-           updatescoreElement(); 
-
-            function resetbutton(){
-                 score.wins = 0;
-                score.losses = 0;
-                score.ties = 0;
-                document.querySelector('.js-score')
-            .innerHTML = `Wins : ${score.wins} , Losses: ${score.losses} , Ties : ${score.ties}`; 
-            localStorage.removeItem('score');
-
-            }
+                  
+                
             function playGame(playerMove){
                 let computerMove = pickComputerMove();
                     if (playerMove === 'Scissors'){   // scissors logic 
                             if (computerMove === 'Rock'){
                                 result = 'Lose';
+                                playandcomputermove();
                             }
                             else if (computerMove == 'Paper'){
                                 result = 'Win';
+                                playandcomputermove();
                             }
                             else if (computerMove === 'Scissors'){
                                 result = 'Tie';
+                               playandcomputermove();
                             }
                            
                     }else if (playerMove === 'Rock') {  // rock logic
                         if (computerMove === 'Rock'){
                             result = 'Tie';
+                            playandcomputermove();
                         }
                         else if (computerMove == 'Paper'){
                             result = 'Lose';
+                            playandcomputermove();
                         }
                         else if (computerMove === 'Scissors'){
                             result = 'Win';
+                            playandcomputermove();
                         }
             
                     }else if (playerMove === 'Paper'){     //paper logic
                         if (computerMove === 'Rock'){
                             result = 'Win';
+                            playandcomputermove();
                         }
                         else if (computerMove == 'Paper'){
                             result = 'Tie';
+                            playandcomputermove();
+
                         }
                         else if (computerMove === 'Scissors'){
-                            result = 'Lose';
+                            result = 'Lose';  
+                            playandcomputermove(); 
                         }   
                     }
+                    
+                    function playandcomputermove(){
+                        document.querySelector('.bothMove').innerHTML = 'You '+ playerMove + ' - '+ computerMove + ' Computer move';
+                    }
+
+                    document.querySelector('.Result').innerHTML = 'You ' + result ; 
 
                     if (result === 'Win'){
                         score.wins += 1;
@@ -106,6 +116,7 @@
                  document.querySelector('.js-score')
             .innerHTML = `Wins : ${score.wins}, Losses ${score.losses}, Ties : ${score.ties}`;   
             } 
+           
                  
         </script>
     </body>

@@ -20,7 +20,7 @@
     <p> Amazon Shipping Calculator</p>
     <p> Orders Under $40 = +$10 shipping.</p>
     <p> Orders over $40 = Free Shipping.</p>
-    <input placeholder="Cost of order" class = 'js-cost-input'  onkeydown =" handleCostkeydown();">
+    <input placeholder="Cost of order" class = 'js-cost-input'  onkeydown =" handleCostkeydown(event);">
     <button onclick = "calculatetotal();">Calculate</button>
     <p  class="js-total-cost"></p>
     <br>
@@ -50,7 +50,7 @@
         document.querySelector('.js-total-cost').innerHTML = `$ ${cost}`;
 
     }
-    function handleCostkeydown(){
+    function handleCostkeydown(event){
     if(event.key === 'Enter') 
     {
         calculatetotal()  //add a event listener

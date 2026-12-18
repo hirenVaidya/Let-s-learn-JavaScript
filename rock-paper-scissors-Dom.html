@@ -23,6 +23,7 @@
                 score.losses = 0;
                 score.ties = 0;
                 updatescoreElement(); 
+                Resetplayandcomputermove();
          ">Reset Button</button>
          
         <script>
@@ -116,7 +117,10 @@
                  document.querySelector('.js-score')
             .innerHTML = `Wins : ${score.wins}, Losses ${score.losses}, Ties : ${score.ties}`;   
             } 
-           
+            function Resetplayandcomputermove(){
+                    document.querySelector('.bothMove').innerHTML = " ";
+                    document.querySelector('.Result').innerHTML= " ";
+                }
                  
         </script>
     </body>

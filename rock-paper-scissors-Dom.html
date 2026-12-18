@@ -28,8 +28,7 @@
 
                
                
-            document.querySelector('.js-score')
-            .innerHTML = `Wins : ${score.wins}, Losses ${score.losses}, Ties : ${score.ties}`;   
+           updatescoreElement(); 
 
             function resetbutton(){
                  score.wins = 0;
@@ -86,8 +85,7 @@
 
                     localStorage.setItem('score',JSON.stringify(score,));
 
-                      document.querySelector('.js-score')
-            .innerHTML = `Wins : ${score.wins}, Losses ${score.losses}, Ties : ${score.ties}`;   
+                   updatescoreElement();
             }
 
             function pickComputerMove (){
@@ -103,6 +101,10 @@
                 }
                 return computerMove;
 
+            }
+            function updatescoreElement(){
+                 document.querySelector('.js-score')
+            .innerHTML = `Wins : ${score.wins}, Losses ${score.losses}, Ties : ${score.ties}`;   
             } 
                  
         </script>

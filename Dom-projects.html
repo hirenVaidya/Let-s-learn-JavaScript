@@ -20,8 +20,9 @@
     <p> Amazon Shipping Calculator</p>
     <p> Orders Under $40 = +$10 shipping.</p>
     <p> Orders over $40 = Free Shipping.</p>
-    <input placeholder="Cost of order"> 
-    <button>Calculate</button>
+    <input placeholder="Cost of order" class = 'js-cost-input'> 
+    <button onclick = "calculatetotal(); ">Calculate</button>
+    <p  class="js-total-cost"></p>
     <br>
     <br>
     <br>
@@ -39,6 +40,15 @@
         {
             document.querySelector('.js-button-subscribe').innerText = 'Subscribe'
         }
+    }
+    function calculatetotal(){
+        const inputElement = document.querySelector('.js-cost-input');
+        let cost = parseInt(inputElement.value);
+        if (cost <= 40){
+            cost  += 10;
+        }
+        document.querySelector('.js-total-cost').innerHTML = `$ ${cost}`;
+
     }
     </script>     
 <body>

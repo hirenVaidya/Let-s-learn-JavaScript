@@ -100,3 +100,8 @@ function editTask(id, newTitle) {
 function countCompletedTasks() {
     return tasks.filter(task => task.completed).length;
 }
+
+
+function countCompletedTasks() {
+    return tasks.filter(task => task.completed).length;
+}

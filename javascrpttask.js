@@ -1,0 +1,72 @@
+
+let tasks = [];
+
+function addTask(title) {
+    if (!title || title.trim() === "") {
+        console.log("Task title is required");
+        return;
+    }
+
+    const task = {
+        id: Date.now(),
+        title: title.trim(),
+        completed: false,
+        createdAt: new Date()
+    };
+
+    tasks.push(task);
+    console.log("Task added:", task.title);
+}
+
+function showTasks() {
+    if (tasks.length === 0) {
+        console.log("No tasks available");
+        return;
+    }
+
+    tasks.forEach(task => {
+        console.log(
+            `${task.id} | ${task.title} | ${task.completed ? "Done" : "Pending"}`
+        );
+    });
+}
+
+function completeTask(id) {
+    const task = tasks.find(item => item.id === id);
+
+    if (!task) {
+        console.log("Task not found");
+        return;
+    }
+
+    task.completed = true;
+    console.log("Task completed:", task.title);
+}
+
+function deleteTask(id) {
+    const index = tasks.findIndex(item => item.id === id);
+
+    if (index === -1) {
+        console.log("Task not found");
+        return;
+    }
+
+    tasks.splice(index, 1);
+    console.log("Task deleted");
+}
+
+function getPendingTasks() {
+    return tasks.filter(task => !task.completed);
+}
+
+function getCompletedTasks() {
+    return tasks.filter(task => task.completed);
+}
+
+function getTaskCount() {
+    return tasks.length;
+}
+
+addTask("Learn JavaScript");
+addTask("Practice React");
+showTasks();

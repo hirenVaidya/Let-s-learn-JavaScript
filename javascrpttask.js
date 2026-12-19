@@ -109,3 +109,7 @@ function countCompletedTasks() {
 function saveTasks() {
     localStorage.setItem("tasks", JSON.stringify(tasks));
 }
+
+function loadTasks() {
+    tasks = JSON.parse(localStorage.getItem("tasks")) || [];
+}

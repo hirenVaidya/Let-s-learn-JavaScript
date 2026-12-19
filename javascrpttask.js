@@ -81,3 +81,7 @@ function searchTask(keyword) {
         task.title.toLowerCase().includes(keyword.toLowerCase())
     );
 }
+
+function showPendingTasks() {
+    console.log(tasks.filter(task => !task.completed));
+}

@@ -105,3 +105,7 @@ function countCompletedTasks() {
 function countCompletedTasks() {
     return tasks.filter(task => task.completed).length;
 }
+
+function saveTasks() {
+    localStorage.setItem("tasks", JSON.stringify(tasks));
+}

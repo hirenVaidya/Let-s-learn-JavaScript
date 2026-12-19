@@ -119,3 +119,11 @@ function sortTasks() {
         a.title.localeCompare(b.title)
     );
 }
+
+function completionPercentage() {
+    if (!tasks.length) return 0;
+
+    return Math.round(
+        (countCompletedTasks() / tasks.length) * 100
+    );
+}

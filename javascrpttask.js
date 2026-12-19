@@ -73,3 +73,4 @@ showTasks();
 
 
 task.priority = "High";
+task.description = "Complete daily learning goals";

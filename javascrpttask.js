@@ -90,3 +90,9 @@ function showPendingTasks() {
 function showCompletedTasks() {
     console.log(tasks.filter(task => task.completed));
 }
+
+
+function editTask(id, newTitle) {
+    const task = tasks.find(task => task.id === id);
+    if (task) task.title = newTitle;
+}

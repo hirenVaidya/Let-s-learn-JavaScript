@@ -85,3 +85,8 @@ function searchTask(keyword) {
 function showPendingTasks() {
     console.log(tasks.filter(task => !task.completed));
 }
+
+
+function showCompletedTasks() {
+    console.log(tasks.filter(task => task.completed));
+}

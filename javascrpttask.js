@@ -131,3 +131,8 @@ function completionPercentage() {
 function deleteCompletedTasks() {
     tasks = tasks.filter(task => !task.completed);
 }
+
+
+function exportTasks() {
+    return JSON.stringify(tasks, null, 2);
+}

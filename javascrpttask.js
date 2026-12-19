@@ -96,3 +96,7 @@ function editTask(id, newTitle) {
     const task = tasks.find(task => task.id === id);
     if (task) task.title = newTitle;
 }
+
+function countCompletedTasks() {
+    return tasks.filter(task => task.completed).length;
+}

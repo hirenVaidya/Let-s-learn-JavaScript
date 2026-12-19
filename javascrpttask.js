@@ -113,3 +113,9 @@ function saveTasks() {
 function loadTasks() {
     tasks = JSON.parse(localStorage.getItem("tasks")) || [];
 }
+
+function sortTasks() {
+    return [...tasks].sort((a, b) =>
+        a.title.localeCompare(b.title)
+    );
+}

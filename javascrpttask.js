@@ -74,3 +74,4 @@ showTasks();
 
 task.priority = "High";
 task.description = "Complete daily learning goals";
+task.dueDate = new Date("2026-12-25");

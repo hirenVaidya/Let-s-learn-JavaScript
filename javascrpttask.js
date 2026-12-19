@@ -127,3 +127,7 @@ function completionPercentage() {
         (countCompletedTasks() / tasks.length) * 100
     );
 }
+
+function deleteCompletedTasks() {
+    tasks = tasks.filter(task => !task.completed);
+}

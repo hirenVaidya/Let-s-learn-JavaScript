@@ -70,3 +70,6 @@ function getTaskCount() {
 addTask("Learn JavaScript");
 addTask("Practice React");
 showTasks();
+
+
+task.priority = "High";

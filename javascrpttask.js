@@ -75,3 +75,9 @@ showTasks();
 task.priority = "High";
 task.description = "Complete daily learning goals";
 task.dueDate = new Date("2026-12-25");
+
+function searchTask(keyword) {
+    return tasks.filter(task =>
+        task.title.toLowerCase().includes(keyword.toLowerCase())
+    );
+}

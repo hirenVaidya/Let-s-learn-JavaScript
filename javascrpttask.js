@@ -136,3 +136,9 @@ function deleteCompletedTasks() {
 function exportTasks() {
     return JSON.stringify(tasks, null, 2);
 }
+
+
+function isValidTask(title) {
+    return typeof title === "string" &&
+        title.trim().length >= 3;
+}

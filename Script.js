@@ -191,3 +191,14 @@ function displayStudent(name) {
 }
 
 displayStudent("Hiren");
+
+
+const button = document.createElement("button");
+
+button.textContent = "Show Message";
+
+button.addEventListener("click", () => {
+    alert("JavaScript event executed!");
+});
+
+document.body.appendChild(button);

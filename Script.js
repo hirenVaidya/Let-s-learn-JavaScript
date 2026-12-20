@@ -122,3 +122,14 @@ const marks = [35, 80, 45, 90, 20];
 const passedStudents = marks.filter(mark => mark >= 40);
 
 console.log(passedStudents);
+
+
+const marks = [70, 80, 90, 60];
+
+const total = marks.reduce((sum, mark) => {
+    return sum + mark;
+}, 0);
+
+const average = total / marks.length;
+
+console.log(average);

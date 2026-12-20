@@ -114,3 +114,11 @@ const marks = [70, 80, 90, 60];
 const updatedMarks = marks.map(mark => mark + 5);
 
 console.log(updatedMarks);
+
+
+
+const marks = [35, 80, 45, 90, 20];
+
+const passedStudents = marks.filter(mark => mark >= 40);
+
+console.log(passedStudents);

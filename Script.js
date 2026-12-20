@@ -53,3 +53,13 @@ function completeTask(id) {
         displayTasks();
     }
 }
+
+
+const studentName = "Hiren";
+let marks = 85;
+let isPassed = true;
+let grade = null;
+
+console.log(typeof studentName);
+console.log(typeof marks);
+console.log(typeof isPassed);

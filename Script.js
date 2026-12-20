@@ -73,3 +73,26 @@ subjects.unshift("HTML");
 subjects.shift();
 
 console.log(subjects.includes("React"));
+
+
+const student = {
+    name: "Hiren",
+    age: 25,
+    marks: 85
+};
+
+student.city = "Mumbai";
+student.marks = 90;
+
+delete student.age;
+
+console.log(student);
+
+
+function checkResult(marks) {
+    if (marks >= 75) return "Distinction";
+    else if (marks >= 40) return "Pass";
+    else return "Fail";
+}
+
+console.log(checkResult(85));

@@ -167,3 +167,16 @@ const [first, second, third] = subjects;
 
 console.log(name, marks, city);
 console.log(first, second, third);
+
+
+const firstBatch = ["Hiren", "Rahul"];
+const secondBatch = ["Amit", "Jay"];
+
+const allStudents = [...firstBatch, ...secondBatch];
+
+function calculateTotal(...marks) {
+    return marks.reduce((sum, mark) => sum + mark, 0);
+}
+
+console.log(allStudents);
+console.log(calculateTotal(70, 80, 90));

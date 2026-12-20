@@ -63,3 +63,13 @@ let grade = null;
 console.log(typeof studentName);
 console.log(typeof marks);
 console.log(typeof isPassed);
+
+
+let subjects = ["JavaScript", "React", "Node.js"];
+
+subjects.push("MongoDB");
+subjects.pop();
+subjects.unshift("HTML");
+subjects.shift();
+
+console.log(subjects.includes("React"));

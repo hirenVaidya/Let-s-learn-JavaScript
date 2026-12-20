@@ -1,0 +1,46 @@
+
+let tasks = [];
+
+function addTask() {
+    const input = document.getElementById("taskInput");
+    const title = input.value.trim();
+
+    if (title === "") {
+        alert("Please enter a task");
+        return;
+    }
+
+    const task = {
+        id: Date.now(),
+        title: title,
+        completed: false
+    };
+
+    tasks.push(task);
+    input.value = "";
+    displayTasks();
+}
+
+function displayTasks() {
+    const taskList = document.getElementById("taskList");
+    taskList.innerHTML = "";
+
+    tasks.forEach(task => {
+        const li = document.createElement("li");
+
+        li.textContent = task.title;
+
+        const deleteBtn = document.createElement("button");
+        deleteBtn.textContent = "Delete";
+
+        deleteBtn.onclick = () => deleteTask(task.id);
+
+        li.appendChild(deleteBtn);
+        taskList.appendChild(li);
+    });
+}
+
+function deleteTask(id) {
+    tasks = tasks.filter(task => task.id !== id);
+    displayTasks();
+}

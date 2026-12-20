@@ -133,3 +133,22 @@ const total = marks.reduce((sum, mark) => {
 const average = total / marks.length;
 
 console.log(average);
+
+
+const students = [
+    { id: 1, name: "Hiren", marks: 85 },
+    { id: 2, name: "Rahul", marks: 35 }
+];
+
+console.log(students.find(s => s.id === 1));
+console.log(students.findIndex(s => s.id === 2));
+console.log(students.some(s => s.marks < 40));
+
+function calculateTotal(a, b) {
+    return a + b;
+}
+
+const calculateAverage = (a, b) => (a + b) / 2;
+
+console.log(calculateTotal(80, 90));
+console.log(calculateAverage(80, 90));

@@ -202,3 +202,24 @@ button.addEventListener("click", () => {
 });
 
 document.body.appendChild(button);
+
+
+async function getStudents() {
+    try {
+        const response = await fetch(
+            "https://jsonplaceholder.typicode.com/users"
+        );
+
+        if (!response.ok) {
+            throw new Error("API request failed");
+        }
+
+        const data = await response.json();
+
+        console.log(data);
+    } catch (error) {
+        console.log("Error:", error.message);
+    }
+}
+
+getStudents();

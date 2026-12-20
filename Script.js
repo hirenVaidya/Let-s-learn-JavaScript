@@ -152,3 +152,18 @@ const calculateAverage = (a, b) => (a + b) / 2;
 
 console.log(calculateTotal(80, 90));
 console.log(calculateAverage(80, 90));
+
+
+const student = {
+    name: "Hiren",
+    marks: 85,
+    city: "Mumbai"
+};
+
+const { name, marks, city } = student;
+
+const subjects = ["HTML", "CSS", "JavaScript"];
+const [first, second, third] = subjects;
+
+console.log(name, marks, city);
+console.log(first, second, third);

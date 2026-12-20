@@ -180,3 +180,14 @@ function calculateTotal(...marks) {
 
 console.log(allStudents);
 console.log(calculateTotal(70, 80, 90));
+
+
+function displayStudent(name) {
+    const div = document.createElement("div");
+
+    div.textContent = `Student: ${name}`;
+
+    document.body.appendChild(div);
+}
+
+displayStudent("Hiren");

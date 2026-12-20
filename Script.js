@@ -96,3 +96,14 @@ function checkResult(marks) {
 }
 
 console.log(checkResult(85));
+
+
+const students = ["Hiren", "Rahul", "Amit"];
+
+for (let i = 0; i < students.length; i++) {
+    console.log(students[i]);
+}
+
+for (const name of students) {
+    console.log(name);
+}

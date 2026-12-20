@@ -107,3 +107,10 @@ for (let i = 0; i < students.length; i++) {
 for (const name of students) {
     console.log(name);
 }
+
+
+const marks = [70, 80, 90, 60];
+
+const updatedMarks = marks.map(mark => mark + 5);
+
+console.log(updatedMarks);

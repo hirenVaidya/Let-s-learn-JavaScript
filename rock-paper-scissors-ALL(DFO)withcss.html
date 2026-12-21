@@ -32,6 +32,18 @@
            p{
             color: white;
            }
+           .css-reset{
+            padding: 15px 15px;
+            font-family: Arial, Helvetica, sans-serif;
+            
+           }
+           .css-reset{
+                background-color: white;
+                border: none;
+                font-size: 15px;
+                padding: 10px 15px;
+                cursor: pointer;
+           }
         </style> 
     </head>
     <body>
@@ -51,16 +63,9 @@
             playGame ('Scissors');
          "class = "move-button"
          ><img src = "Image\scissors.png"  class = "move-icon"></button>
-        <P class = "Result css-Result">You Win</P>
-        <p class=" ">
-            You
-            <img src="Image/paper.png" 
-            class="move-icon">
-            <img src="Image/rock.png" 
-            class="move-icon">
-            Computer
-        </p>
-        <P class="js-score"></P>
+        <P class = "Result css-Result"></P>
+        <p class="bothMove"></p>
+        <P class="js-score css-score"></P>
 
           <button  onclick="  
                 score.wins = 0;
@@ -68,11 +73,11 @@
                 score.ties = 0;
                 updatescoreElement(); 
                 Resetplayandcomputermove();
-         ">Reset Button</button>
+         " class="css-reset">Reset Score</button>
          
         <script>
             let score = JSON.parse(localStorage.getItem('score')) ||  {
-                    wins : 0,
+                    wins : 0,   
                     losses : 0,
                     ties : 0
                 };
@@ -125,7 +130,7 @@
                     }
                     
                     function playandcomputermove(){
-                        document.querySelector('.bothMove').innerHTML = 'You '+ playerMove + ' - '+ computerMove + ' Computer move';
+                        document.querySelector('.bothMove').innerHTML = `  You <img src="Image/${playerMove}.png"   class="move-icon">  <img src="Image/${computerMove}.png" class="move-icon"> Computer`;
                     }
 
                     document.querySelector('.Result').innerHTML = 'You ' + result ; 

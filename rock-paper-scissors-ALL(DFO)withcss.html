@@ -23,6 +23,12 @@
             margin-right: 10px;
             cursor: pointer;
            }
+           .css-Result{
+            font-size: 30px;
+            font-weight: bold;
+            color: white;
+            margin-top: 50px;
+           }
            p{
             color: white;
            }
@@ -45,9 +51,15 @@
             playGame ('Scissors');
          "class = "move-button"
          ><img src = "Image\scissors.png"  class = "move-icon"></button>
-    
-        <P class = "Result"></P>
-        <p class="bothMove"></p>
+        <P class = "Result css-Result">You Win</P>
+        <p class=" ">
+            You
+            <img src="Image/paper.png" 
+            class="move-icon">
+            <img src="Image/rock.png" 
+            class="move-icon">
+            Computer
+        </p>
         <P class="js-score"></P>
 
           <button  onclick="  

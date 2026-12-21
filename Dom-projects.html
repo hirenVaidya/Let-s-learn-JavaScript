@@ -19,6 +19,22 @@
                 background-color: gainsboro;
                 color: black;
              }
+             .button-calculator{
+                background-color: green;
+                color: white;
+                border: none;
+                 padding-top: 10px;/*space inside button called padding*/
+                padding-bottom: 10px; /*space inside button called padding*/
+                padding-left: 15px; /*space inside button called padding*/
+                padding-right: 15px; /*space inside button called padding*/  
+                cursor: pointer;      
+             }
+             .css-costoforder{
+                  padding-top: 10px;/*space inside button called padding*/
+                padding-bottom: 10px; /*space inside button called padding*/
+                padding-left: 15px; /*space inside button called padding*/
+                padding-right: 15px; /*space inside button called padding*/  
+             }
         </style>
     </head>
 <body>
@@ -36,11 +52,9 @@
     <p> Amazon Shipping Calculator</p>
     <p> Orders Under $40 = +$10 shipping.</p>
     <p> Orders over $40 = Free Shipping.</p>
-    <input placeholder="Cost of order" class = 'js-cost-input'  onkeydown =" handleCostkeydown(event);">
-    <button onclick = "calculatetotal();">Calculate</button>
+    <input placeholder="Cost of order" class = 'js-cost-input css-costoforder'  onkeydown =" handleCostkeydown(event);">
+    <button onclick = "calculatetotal();" class = "button-calculator">Calculate</button>
     <p  class="js-total-cost"></p>
-    <br>
-    <br>
     <br>
     <br>
     <br>
@@ -69,8 +83,10 @@
         if (cost <= 40){
             cost  += 10;
         }
+        else{
+        cost = 10;
+        }
         document.querySelector('.js-total-cost').innerHTML = `$ ${cost}`;
-
     }
     function handleCostkeydown(event){
     if(event.key === 'Enter') 

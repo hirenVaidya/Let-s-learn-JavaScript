@@ -7,11 +7,14 @@
                 border: none;
                 background-color: black;
                 color: white;
-                padding-top: 10px;/*spaceinside button called padding*/
-                padding-bottom: 10px;
-                padding-left: 15px;
-                padding-right: 15px;
-            }
+                padding-top: 10px;/*space inside button called padding*/
+                padding-bottom: 10px; /*space inside button called padding*/
+                padding-left: 15px; /*space inside button called padding*/
+                padding-right: 15px; /*space inside button called padding*/
+                font-weight: bold; /*Adding style to front example bold */
+                border-radius: 50px; /*To curved from side */
+                cursor: pointer; /*On hover button cursor change into hand icon*/
+             }
         </style>
     </head>
 <body>
@@ -44,10 +47,11 @@
         // window.console.log('window');
         // window.alert('hello');
     function Subscribe(){ 
-         const buttonElement = document.querySelector('.js-button-subscribe').innerText;
-        if (buttonElement === 'Subscribe')
+         const buttonElement = document.querySelector('.js-button-subscribe');
+        if (buttonElement.innerText === 'Subscribe')
         {
-            document.querySelector('.js-button-subscribe').innerText = 'Subscribed'
+            document.querySelector('.js-button-subscribe').innerHTML = 'Subscribed'
+            buttonElement.classList.add('is-subsribed');
         }
         else
         {

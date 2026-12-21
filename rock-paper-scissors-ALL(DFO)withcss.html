@@ -11,6 +11,15 @@
             font-weight: bold;
             font-family: Arial, Helvetica, sans-serif;
            }
+           .move-icon{
+            height: 50px;
+           }
+           .move-button{
+             background-color: transparent;
+            height: 120px;
+            width : 120px;
+            border: 3px solid white;
+           }
         </style> 
     </head>
     <body>
@@ -18,15 +27,18 @@
 
         <button onclick="
            playGame('Rock');
-        "><img src='Image\rock.png'></button> 
+        "class = "move-button">
+        <img src ="Image\rock.png" class = "move-icon"></button> 
         
         <button onclick="
             playGame('Paper');
-         "><img src="Image\paper.png"></button>
+         "class = "move-button"
+         ><img src="Image\paper.png"  class = "move-icon"></button>
         
         <button  onclick="
             playGame ('Scissors');
-         "><img src = 'Image\scissors.png'></button>
+         "class = "move-button"
+         ><img src = "Image\scissors.png"  class = "move-icon"></button>
     
         <P class = "Result"></P>
         <p class="bothMove"></p>

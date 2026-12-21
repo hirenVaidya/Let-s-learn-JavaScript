@@ -15,6 +15,10 @@
                 border-radius: 50px; /*To curved from side */
                 cursor: pointer; /*On hover button cursor change into hand icon*/
              }
+             .is-subsribed{
+                background-color: gainsboro;
+                color: black;
+             }
         </style>
     </head>
 <body>
@@ -51,11 +55,12 @@
         if (buttonElement.innerText === 'Subscribe')
         {
             document.querySelector('.js-button-subscribe').innerHTML = 'Subscribed'
-            buttonElement.classList.add('is-subsribed');
+            buttonElement.classList.add('is-subsribed');  /* On click addin class on modified a css on click*/
         }
         else
         {
             document.querySelector('.js-button-subscribe').innerText = 'Subscribe'
+            buttonElement.classList.remove('is-subsribed');
         }
     }
     function calculatetotal(){

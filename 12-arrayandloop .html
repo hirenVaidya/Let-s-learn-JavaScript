@@ -96,6 +96,18 @@
 
         console.log("Total elements:", count);
 
+                let numbers7 = [10, 20, 30, 40, 50];
+        let search = 30;
+        let found = false;
+
+        for (let i = 0; i < numbers7.length; i++) {
+            if (numbers7[i] === search) {
+                found = true;
+                break;
+            }
+        }
+
+        console.log(found ? "Element Found" : "Not Found");
     </script>     
 <body>
 </html>

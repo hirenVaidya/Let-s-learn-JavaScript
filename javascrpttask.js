@@ -236,3 +236,13 @@ for (let i = 0; i < numbers.length; i++) {
 }
 
 console.log(found ? "Element Found" : "Not Found");
+
+
+let fruits = ["Apple", "Banana", "Mango", "Orange"];
+let count = 0;
+
+for (let i = 0; i < fruits.length; i++) {
+    count++;
+}
+
+console.log("Total elements:", count);

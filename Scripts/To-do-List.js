@@ -1,15 +1,15 @@
 
-const myarray =["make dinner", "was dish" ];
-
+const myarray =[];
 
 function rendorTolist(){
     let todolistHTML = '';
+    
     for (let i = 0; i< myarray.length; i++){
         const todo = myarray[i];
-        const html = `<p>${todo}</p>`;
+        const html = `<p>${todo}</p>`; //generating html
         todolistHTML += html;
     }
-        document.querySelector('.js-todolist').innerHTML = todolistHTML;
+    document.querySelector('.js-todolist').innerHTML = todolistHTML;
 }
 
 function Addingtodolist(){

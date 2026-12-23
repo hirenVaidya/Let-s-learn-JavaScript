@@ -176,3 +176,18 @@ for (let i = 0; i < arr1.length; i++) {
 }
 
 console.log(common);
+
+
+let numbers13 = [50, 20, 40, 10, 30];
+
+for (let i = 0; i < numbers13.length; i++) {
+    for (let j = 0; j < numbers13.length - i - 1; j++) {
+        if (numbers13[j] > numbers13[j + 1]) {
+            let temp = numbers13[j];
+            numbers13[j] = numbers13[j + 1];
+            numbers13[j + 1] = temp;
+        }
+    }
+}
+
+console.log(numbers);

@@ -6,7 +6,12 @@ function rendorTolist(){
     
     for (let i = 0; i< myarray.length; i++){
         const todo = myarray[i];
-        const html = `<p>${todo}</p>`; //generating html
+        const html = `
+        <p>
+        ${todo}
+        <button onClick = "todolistHTML.splice(${i});" >Delete</button>
+        </p>`; //generating html
+        
         todolistHTML += html;
     }
     document.querySelector('.js-todolist').innerHTML = todolistHTML;

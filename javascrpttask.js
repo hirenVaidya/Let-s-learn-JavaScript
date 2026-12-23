@@ -222,3 +222,17 @@ for (let i = 0; i < numbers.length; i++) {
 }
 
 console.log(unique);
+
+
+let numbers = [10, 20, 30, 40, 50];
+let search = 30;
+let found = false;
+
+for (let i = 0; i < numbers.length; i++) {
+    if (numbers[i] === search) {
+        found = true;
+        break;
+    }
+}
+
+console.log(found ? "Element Found" : "Not Found");

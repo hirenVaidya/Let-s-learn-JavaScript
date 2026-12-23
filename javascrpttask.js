@@ -191,3 +191,22 @@ for (let i = 0; i < numbers13.length; i++) {
 }
 
 console.log(numbers);
+
+let numbers = [10, 50, 30, 80, 60];
+
+let largest = -Infinity;
+let secondLargest = -Infinity;
+
+for (let i = 0; i < numbers.length; i++) {
+    if (numbers[i] > largest) {
+        secondLargest = largest;
+        largest = numbers[i];
+    } else if (
+        numbers[i] > secondLargest &&
+        numbers[i] !== largest
+    ) {
+        secondLargest = numbers[i];
+    }
+}
+
+console.log("Second Largest:", secondLargest);

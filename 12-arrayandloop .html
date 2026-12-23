@@ -116,9 +116,9 @@
         //     'watch youtube'
         // ]
         // for (let i = 0; i< todolist.length; i++){
-        //     console.log(todolist[i]);
+        //     co nsole.log(todolist[i]);
         // }
-        const numtotal = [1,2,3,4,5,6,7,8,9,10]
+        const numtotal = [1,1,3]
         let total = 0;
         for (let i= 0; i<numtotal.length;i++)
         {
@@ -126,6 +126,14 @@
             total +=num
         }
         console.log('sum: '+total);
+        
+        const numsdoubled = [];
+
+        for (let i =0 ; i< numtotal.length; i++){
+            const num = numtotal[i];
+            numsdoubled.push(num * 2);
+        }
+        console.log(numsdoubled)
 
     </script>     
 <body>

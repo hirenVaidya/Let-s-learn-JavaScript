@@ -335,3 +335,36 @@ const tasks = [
 ];
 
 asyncQueue(tasks, 2).then(console.log);
+
+//10. Memoization – Optimize Function Performance
+
+function memoize(fn) {
+    const cache = new Map();
+
+    return function (...args) {
+        const key = JSON.stringify(args);
+
+        if (cache.has(key)) {
+            console.log("Fetching from cache");
+            return cache.get(key);
+        }
+
+        console.log("Calculating result");
+
+        const result = fn.apply(this, args);
+
+        cache.set(key, result);
+
+        return result;
+    };
+}
+
+function multiply(a, b) {
+    return a * b;
+}
+
+const optimizedMultiply = memoize(multiply);
+
+console.log(optimizedMultiply(10, 20));
+console.log(optimizedMultiply(10, 20));
+console.log(optimizedMultiply(5, 10));

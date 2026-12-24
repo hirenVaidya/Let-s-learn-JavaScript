@@ -289,3 +289,49 @@ console.log(flattenArray(numbers));
 
 // Output:
 // [1,2,3,4,5,6,7,8,9]
+
+
+//9. Async Queue – Concurrency Management
+
+async function asyncQueue(tasks, concurrency = 2) {
+    const results = new Array(tasks.length);
+    let index = 0;
+
+    async function worker() {
+        while (true) {
+            const currentIndex = index++;
+
+            if (currentIndex >= tasks.length) {
+                break;
+            }
+
+            results[currentIndex] =
+                await tasks[currentIndex]();
+        }
+    }
+
+    const workers = Array.from(
+        { length: Math.min(concurrency, tasks.length) },
+        () => worker()
+    );
+
+    await Promise.all(workers);
+
+    return results;
+}
+
+const createTask = (id) => async () => {
+    await new Promise(resolve => setTimeout(resolve, 1000));
+    console.log(`Task ${id} completed`);
+    return id;
+};
+
+const tasks = [
+    createTask(1),
+    createTask(2),
+    createTask(3),
+    createTask(4),
+    createTask(5)
+];
+
+asyncQueue(tasks, 2).then(console.log);

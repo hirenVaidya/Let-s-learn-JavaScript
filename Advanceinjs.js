@@ -136,3 +136,48 @@ async function fetchWithRetry(url, retries = 3, delay = 1000) {
 fetchWithRetry("https://jsonplaceholder.typicode.com/users")
     .then(console.log)
     .catch(console.error);
+
+
+    //5. Event Emitter – Observer Design Pattern
+
+
+class EventEmitter {
+    constructor() {
+        this.events = new Map();
+    }
+
+    on(event, callback) {
+        if (!this.events.has(event)) {
+            this.events.set(event, new Set());
+        }
+
+        this.events.get(event).add(callback);
+    }
+
+    off(event, callback) {
+        this.events.get(event)?.delete(callback);
+    }
+
+    emit(event, ...args) {
+        this.events.get(event)?.forEach(callback => {
+            callback(...args);
+        });
+    }
+
+    once(event, callback) {
+        const wrapper = (...args) => {
+            this.off(event, wrapper);
+            callback(...args);
+        };
+
+        this.on(event, wrapper);
+    }
+}
+
+const emitter = new EventEmitter();
+
+emitter.on("login", user => {
+    console.log(`${user} logged in successfully`);
+});
+
+emitter.emit("login", "Hiren");

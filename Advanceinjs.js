@@ -389,3 +389,41 @@ const handleScroll = throttle(() => {
 }, 1000);
 
 window.addEventListener("scroll", handleScroll);
+
+//12. Custom Array Map – Polyfill
+
+
+Array.prototype.myMap = function (callback, thisArg) {
+    if (this == null) {
+        throw new TypeError("Array cannot be null");
+    }
+
+    if (typeof callback !== "function") {
+        throw new TypeError("Callback must be a function");
+    }
+
+    const array = Object(this);
+    const length = array.length >>> 0;
+    const result = new Array(length);
+
+    for (let i = 0; i < length; i++) {
+        if (i in array) {
+            result[i] = callback.call(
+                thisArg,
+                array[i],
+                i,
+                array
+            );
+        }
+    }
+
+    return result;
+};
+
+const numbers = [1, 2, 3, 4, 5];
+
+const doubled = numbers.myMap(num => num * 2);
+
+console.log(doubled);
+
+// Output: [2, 4, 6, 8, 10]

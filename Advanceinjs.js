@@ -229,3 +229,38 @@ cache.put("company", "Tech Company");
 
 console.log(cache.get("role")); // -1
 
+
+//7. Rate Limiter – API Request Control
+
+function rateLimiter(callback, limit, interval) {
+    let calls = [];
+
+    return function (...args) {
+        const now = Date.now();
+
+        calls = calls.filter(
+            timestamp => now - timestamp < interval
+        );
+
+        if (calls.length >= limit) {
+            console.log("Rate limit exceeded");
+            return;
+        }
+
+        calls.push(now);
+
+        return callback.apply(this, args);
+    };
+}
+
+const apiRequest = rateLimiter(
+    () => console.log("API request successful"),
+    3,
+    5000
+);
+
+apiRequest();
+apiRequest();
+apiRequest();
+apiRequest();
+

@@ -458,3 +458,39 @@ console.log(db1 === db2);
 // Database Connected
 // true
 
+//14. Parallel API Requests with Async/Await
+
+
+async function fetchDashboardData() {
+    try {
+        const [users, posts, comments] = await Promise.all([
+            fetch("https://jsonplaceholder.typicode.com/users"),
+            fetch("https://jsonplaceholder.typicode.com/posts"),
+            fetch("https://jsonplaceholder.typicode.com/comments")
+        ]);
+
+        if (!users.ok || !posts.ok || !comments.ok) {
+            throw new Error("One or more API requests failed");
+        }
+
+        const data = await Promise.all([
+            users.json(),
+            posts.json(),
+            comments.json()
+        ]);
+
+        const [userData, postData, commentData] = data;
+
+        console.log({
+            users: userData,
+            posts: postData,
+            comments: commentData
+        });
+
+    } catch (error) {
+        console.error("Dashboard Error:", error.message);
+    }
+}
+
+fetchDashboardData();
+

@@ -264,3 +264,28 @@ apiRequest();
 apiRequest();
 apiRequest();
 
+//8. Flatten Nested Array – Recursion
+
+function flattenArray(arr) {
+    return arr.reduce((result, item) => {
+        if (Array.isArray(item)) {
+            result.push(...flattenArray(item));
+        } else {
+            result.push(item);
+        }
+
+        return result;
+    }, []);
+}
+
+const numbers = [
+    1,
+    [2, 3],
+    [4, [5, 6]],
+    [7, [8, [9]]]
+];
+
+console.log(flattenArray(numbers));
+
+// Output:
+// [1,2,3,4,5,6,7,8,9]

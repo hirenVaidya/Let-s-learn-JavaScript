@@ -105,3 +105,34 @@ customPromiseAll(tasks)
     .then(console.log)
     .catch(console.error);
 
+//4. Retry API Request – Error Handling
+
+
+async function fetchWithRetry(url, retries = 3, delay = 1000) {
+    for (let attempt = 1; attempt <= retries; attempt++) {
+        try {
+            const response = await fetch(url);
+
+            if (!response.ok) {
+                throw new Error(`HTTP Error: ${response.status}`);
+            }
+
+            return await response.json();
+
+        } catch (error) {
+            console.log(`Attempt ${attempt} failed`);
+
+            if (attempt === retries) {
+                throw error;
+            }
+
+            await new Promise(resolve =>
+                setTimeout(resolve, delay * attempt)
+            );
+        }
+    }
+}
+
+fetchWithRetry("https://jsonplaceholder.typicode.com/users")
+    .then(console.log)
+    .catch(console.error);

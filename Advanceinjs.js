@@ -538,3 +538,32 @@ pubsub.publish("orderPlaced", {
 
 unsubscribe();
 
+//16. Custom Promise.race() – Promise Handling
+
+function customPromiseRace(promises) {
+    return new Promise((resolve, reject) => {
+        for (const promise of promises) {
+            Promise.resolve(promise).then(resolve, reject);
+        }
+    });
+}
+
+const task1 = new Promise(resolve =>
+    setTimeout(() => resolve("Task 1 completed"), 3000)
+);
+
+const task2 = new Promise(resolve =>
+    setTimeout(() => resolve("Task 2 completed"), 1000)
+);
+
+const task3 = new Promise(resolve =>
+    setTimeout(() => resolve("Task 3 completed"), 2000)
+);
+
+customPromiseRace([task1, task2, task3])
+    .then(console.log)
+    .catch(console.error);
+
+// Output: Task 2 completed
+
+

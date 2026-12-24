@@ -493,4 +493,48 @@ async function fetchDashboardData() {
 }
 
 fetchDashboardData();
+//15. Custom Pub/Sub System – Event-Driven Architecture
+
+
+class PubSub {
+    constructor() {
+        this.subscribers = {};
+    }
+
+    subscribe(event, callback) {
+        if (!this.subscribers[event]) {
+            this.subscribers[event] = new Set();
+        }
+
+        this.subscribers[event].add(callback);
+
+        return () => {
+            this.unsubscribe(event, callback);
+        };
+    }
+
+    unsubscribe(event, callback) {
+        this.subscribers[event]?.delete(callback);
+    }
+
+    publish(event, data) {
+        this.subscribers[event]?.forEach(callback => {
+            callback(data);
+        });
+    }
+}
+
+const pubsub = new PubSub();
+
+const unsubscribe = pubsub.subscribe("orderPlaced", order => {
+    console.log("New order received:", order);
+});
+
+pubsub.publish("orderPlaced", {
+    id: 101,
+    product: "Laptop",
+    amount: 55000
+});
+
+unsubscribe();
 

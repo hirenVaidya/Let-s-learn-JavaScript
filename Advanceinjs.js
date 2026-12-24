@@ -368,3 +368,24 @@ const optimizedMultiply = memoize(multiply);
 console.log(optimizedMultiply(10, 20));
 console.log(optimizedMultiply(10, 20));
 console.log(optimizedMultiply(5, 10));
+
+//11. Throttle Function – Performance Optimization
+
+function throttle(callback, delay) {
+    let lastCall = 0;
+
+    return function (...args) {
+        const now = Date.now();
+
+        if (now - lastCall >= delay) {
+            lastCall = now;
+            return callback.apply(this, args);
+        }
+    };
+}
+
+const handleScroll = throttle(() => {
+    console.log("Scroll event executed");
+}, 1000);
+
+window.addEventListener("scroll", handleScroll);

@@ -427,3 +427,34 @@ const doubled = numbers.myMap(num => num * 2);
 console.log(doubled);
 
 // Output: [2, 4, 6, 8, 10]
+
+//13. Singleton Design Pattern
+
+class DatabaseConnection {
+    static instance;
+
+    constructor() {
+        if (DatabaseConnection.instance) {
+            return DatabaseConnection.instance;
+        }
+
+        this.connection = "Database Connected";
+
+        DatabaseConnection.instance = this;
+    }
+
+    getConnection() {
+        return this.connection;
+    }
+}
+
+const db1 = new DatabaseConnection();
+const db2 = new DatabaseConnection();
+
+console.log(db1.getConnection());
+console.log(db1 === db2);
+
+// Output:
+// Database Connected
+// true
+

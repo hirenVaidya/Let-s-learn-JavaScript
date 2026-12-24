@@ -65,3 +65,43 @@ copied.skills.frontend.push("Next.js");
 
 console.log(original.skills.frontend);
 console.log(copied.skills.frontend);
+
+
+//3. Promise.all Polyfill
+
+
+function customPromiseAll(promises) {
+    return new Promise((resolve, reject) => {
+        const results = [];
+        let completed = 0;
+
+        if (promises.length === 0) {
+            resolve([]);
+            return;
+        }
+
+        promises.forEach((promise, index) => {
+            Promise.resolve(promise)
+                .then(result => {
+                    results[index] = result;
+                    completed++;
+
+                    if (completed === promises.length) {
+                        resolve(results);
+                    }
+                })
+                .catch(reject);
+        });
+    });
+}
+
+const tasks = [
+    Promise.resolve("User Data"),
+    Promise.resolve("Product Data"),
+    Promise.resolve("Order Data")
+];
+
+customPromiseAll(tasks)
+    .then(console.log)
+    .catch(console.error);
+

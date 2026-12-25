@@ -983,3 +983,77 @@ customPromiseAny(tasks)
     .catch(console.error);
 
 // Output: Server 2 connected
+
+
+//27. Trie Data Structure – Autocomplete Search
+
+
+class TrieNode {
+    constructor() {
+        this.children = new Map();
+        this.isEnd = false;
+    }
+}
+
+class Trie {
+    constructor() {
+        this.root = new TrieNode();
+    }
+
+    insert(word) {
+        let current = this.root;
+
+        for (const char of word.toLowerCase()) {
+            if (!current.children.has(char)) {
+                current.children.set(char, new TrieNode());
+            }
+
+            current = current.children.get(char);
+        }
+
+        current.isEnd = true;
+    }
+
+    search(word) {
+        let current = this.root;
+
+        for (const char of word.toLowerCase()) {
+            if (!current.children.has(char)) {
+                return false;
+            }
+
+            current = current.children.get(char);
+        }
+
+        return current.isEnd;
+    }
+
+    startsWith(prefix) {
+        let current = this.root;
+
+        for (const char of prefix.toLowerCase()) {
+            if (!current.children.has(char)) {
+                return false;
+            }
+
+            current = current.children.get(char);
+        }
+
+        return true;
+    }
+}
+
+const trie = new Trie();
+
+trie.insert("javascript");
+trie.insert("java");
+trie.insert("python");
+
+console.log(trie.search("java")); 
+// true
+
+console.log(trie.search("jav")); 
+// false
+
+console.log(trie.startsWith("jav")); 
+// true

@@ -797,3 +797,40 @@ const groupedEmployees = groupBy(
 );
 
 console.log(groupedEmployees);
+
+
+//24. Custom Sleep Function – Async/Await
+
+
+function sleep(milliseconds, signal) {
+    return new Promise((resolve, reject) => {
+        if (signal?.aborted) {
+            reject(new Error("Operation cancelled"));
+            return;
+        }
+
+        const timer = setTimeout(() => {
+            signal?.removeEventListener("abort", onAbort);
+            resolve();
+        }, milliseconds);
+
+        function onAbort() {
+            clearTimeout(timer);
+            reject(new Error("Operation cancelled"));
+        }
+
+        signal?.addEventListener("abort", onAbort, {
+            once: true
+        });
+    });
+}
+
+async function executeTasks() {
+    console.log("Task started");
+
+    await sleep(2000);
+
+    console.log("Task completed after 2 seconds");
+}
+
+executeTasks();

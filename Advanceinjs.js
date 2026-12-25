@@ -663,3 +663,39 @@ for (const number of generateSequence(10, 15)) {
 // { value: 2, done: false }
 // { value: 3, done: false }
 // 10, 11, 12, 13, 14, 15
+
+
+//20. Dependency Injection – Software Architecture
+
+
+class EmailService {
+    sendEmail(email, message) {
+        console.log(`Email sent to ${email}`);
+        console.log(`Message: ${message}`);
+    }
+}
+
+class NotificationService {
+    constructor(emailService) {
+        this.emailService = emailService;
+    }
+
+    notifyUser(user) {
+        this.emailService.sendEmail(
+            user.email,
+            "Welcome to our application!"
+        );
+    }
+}
+
+// Inject dependency
+const emailService = new EmailService();
+
+const notificationService =
+    new NotificationService(emailService);
+
+// Execute
+notificationService.notifyUser({
+    name: "Hiren",
+    email: "hiren@example.com"
+});

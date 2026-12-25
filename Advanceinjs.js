@@ -765,3 +765,35 @@ console.log(Object.isFrozen(user));
 console.log(Object.isFrozen(user.profile));
 
 // Nested objects are frozen too.
+
+//23. Custom GroupBy – Data Transformation
+
+
+function groupBy(array, key) {
+    return array.reduce((result, item) => {
+        const group = item[key];
+
+        if (!result[group]) {
+            result[group] = [];
+        }
+
+        result[group].push(item);
+
+        return result;
+    }, Object.create(null));
+}
+
+const employees = [
+    { name: "Hiren", department: "IT" },
+    { name: "Rahul", department: "HR" },
+    { name: "Amit", department: "IT" },
+    { name: "Priya", department: "Finance" },
+    { name: "Neha", department: "HR" }
+];
+
+const groupedEmployees = groupBy(
+    employees,
+    "department"
+);
+
+console.log(groupedEmployees);

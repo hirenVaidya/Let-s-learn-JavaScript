@@ -834,3 +834,107 @@ async function executeTasks() {
 }
 
 executeTasks();
+
+
+//25. Custom Linked List – Data Structures
+
+
+class Node {
+    constructor(value) {
+        this.value = value;
+        this.next = null;
+    }
+}
+
+class LinkedList {
+    constructor() {
+        this.head = null;
+        this.size = 0;
+    }
+
+    append(value) {
+        const newNode = new Node(value);
+
+        if (!this.head) {
+            this.head = newNode;
+        } else {
+            let current = this.head;
+
+            while (current.next) {
+                current = current.next;
+            }
+
+            current.next = newNode;
+        }
+
+        this.size++;
+    }
+
+    find(value) {
+        let current = this.head;
+
+        while (current) {
+            if (current.value === value) {
+                return true;
+            }
+
+            current = current.next;
+        }
+
+        return false;
+    }
+
+    remove(value) {
+        if (!this.head) return false;
+
+        if (this.head.value === value) {
+            this.head = this.head.next;
+            this.size--;
+            return true;
+        }
+
+        let current = this.head;
+
+        while (current.next) {
+            if (current.next.value === value) {
+                current.next = current.next.next;
+                this.size--;
+                return true;
+            }
+
+            current = current.next;
+        }
+
+        return false;
+    }
+
+    display() {
+        const result = [];
+        let current = this.head;
+
+        while (current) {
+            result.push(current.value);
+            current = current.next;
+        }
+
+        console.log(result.join(" -> "));
+    }
+}
+
+const list = new LinkedList();
+
+list.append(10);
+list.append(20);
+list.append(30);
+list.append(40);
+
+list.display();
+// 10 -> 20 -> 30 -> 40
+
+list.remove(20);
+
+list.display();
+// 10 -> 30 -> 40
+
+console.log(list.find(30));
+// true

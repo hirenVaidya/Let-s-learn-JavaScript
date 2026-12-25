@@ -638,3 +638,28 @@ userProxy.age = 26;
 delete userProxy.name;
 
 console.log(userProxy);
+
+//19. Generator Functions – Lazy Execution
+
+
+function* generateSequence(start, end) {
+    for (let i = start; i <= end; i++) {
+        yield i;
+    }
+}
+
+const sequence = generateSequence(1, 5);
+
+console.log(sequence.next());
+console.log(sequence.next());
+console.log(sequence.next());
+
+for (const number of generateSequence(10, 15)) {
+    console.log(number);
+}
+
+// Output:
+// { value: 1, done: false }
+// { value: 2, done: false }
+// { value: 3, done: false }
+// 10, 11, 12, 13, 14, 15

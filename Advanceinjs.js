@@ -1057,3 +1057,24 @@ console.log(trie.search("jav"));
 
 console.log(trie.startsWith("jav")); 
 // true
+
+
+//28. Web Worker – Background Processing
+
+
+if (window.Worker) {
+    const worker = new Worker("worker.js");
+
+    worker.postMessage(100000000);
+
+    worker.onmessage = function (event) {
+        console.log("Calculation result:", event.data);
+        worker.terminate();
+    };
+
+    worker.onerror = function (error) {
+        console.error("Worker error:", error.message);
+    };
+} else {
+    console.log("Web Workers are not supported");
+}

@@ -597,4 +597,44 @@ console.log(binarySearch(numbers, 50));
 // Output: 4
 
 console.log(binarySearch(numbers, 90));
-// Output: -1
+// Output: 
+
+//18. JavaScript Proxy and Reflect
+
+
+const user = {
+    name: "Hiren",
+    age: 25
+};
+
+const userProxy = new Proxy(user, {
+    get(target, property, receiver) {
+        console.log(`Accessing property: ${property}`);
+
+        return Reflect.get(target, property, receiver);
+    },
+
+    set(target, property, value, receiver) {
+        if (property === "age" && value < 0) {
+            throw new Error("Age cannot be negative");
+        }
+
+        console.log(`Updating ${property}`);
+
+        return Reflect.set(target, property, value, receiver);
+    },
+
+    deleteProperty(target, property) {
+        console.log(`Deleting ${property}`);
+
+        return Reflect.deleteProperty(target, property);
+    }
+});
+
+console.log(userProxy.name);
+
+userProxy.age = 26;
+
+delete userProxy.name;
+
+console.log(userProxy);

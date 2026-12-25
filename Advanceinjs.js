@@ -729,3 +729,39 @@ customAllSettled(tasks).then(results => {
     console.log(results);
 });
 
+
+//22. Custom Deep Freeze – Object Immutability
+
+
+function deepFreeze(object, visited = new WeakSet()) {
+    if (
+        object === null ||
+        typeof object !== "object" ||
+        visited.has(object)
+    ) {
+        return object;
+    }
+
+    visited.add(object);
+
+    Object.values(object).forEach(value => {
+        deepFreeze(value, visited);
+    });
+
+    return Object.freeze(object);
+}
+
+const user = {
+    name: "Hiren",
+    profile: {
+        skills: ["JavaScript", "React"],
+        experience: 2
+    }
+};
+
+deepFreeze(user);
+
+console.log(Object.isFrozen(user));
+console.log(Object.isFrozen(user.profile));
+
+// Nested objects are frozen too.

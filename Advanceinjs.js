@@ -699,3 +699,33 @@ notificationService.notifyUser({
     name: "Hiren",
     email: "hiren@example.com"
 });
+
+//21. Custom Promise.allSettled() – Async Programming
+
+
+function customAllSettled(promises) {
+    return Promise.all(
+        promises.map(promise =>
+            Promise.resolve(promise)
+                .then(value => ({
+                    status: "fulfilled",
+                    value
+                }))
+                .catch(reason => ({
+                    status: "rejected",
+                    reason
+                }))
+        )
+    );
+}
+
+const tasks = [
+    Promise.resolve("User fetched"),
+    Promise.reject("API failed"),
+    Promise.resolve("Products fetched")
+];
+
+customAllSettled(tasks).then(results => {
+    console.log(results);
+});
+

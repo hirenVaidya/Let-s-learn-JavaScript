@@ -938,3 +938,48 @@ list.display();
 
 console.log(list.find(30));
 // true
+
+//26. Custom Promise.any() – Promise Handling
+
+
+function customPromiseAny(promises) {
+    return new Promise((resolve, reject) => {
+        const errors = [];
+        let rejectedCount = 0;
+
+        if (promises.length === 0) {
+            reject(new AggregateError([], "All promises rejected"));
+            return;
+        }
+
+        promises.forEach((promise, index) => {
+            Promise.resolve(promise)
+                .then(resolve)
+                .catch(error => {
+                    errors[index] = error;
+                    rejectedCount++;
+
+                    if (rejectedCount === promises.length) {
+                        reject(
+                            new AggregateError(
+                                errors,
+                                "All promises rejected"
+                            )
+                        );
+                    }
+                });
+        });
+    });
+}
+
+const tasks = [
+    Promise.reject("Server 1 failed"),
+    Promise.resolve("Server 2 connected"),
+    Promise.resolve("Server 3 connected")
+];
+
+customPromiseAny(tasks)
+    .then(console.log)
+    .catch(console.error);
+
+// Output: Server 2 connected

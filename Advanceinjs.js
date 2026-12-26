@@ -1574,3 +1574,28 @@ sendMessage("User logged in successfully");
 // Close connection when finished
 // channel.close();
 
+//42. ResizeObserver – Responsive Element Monitoring
+
+
+const box = document.querySelector("#responsive-box");
+
+const resizeObserver = new ResizeObserver(entries => {
+    for (const entry of entries) {
+        const { width, height } = entry.contentRect;
+
+        console.log("Element width:", width);
+        console.log("Element height:", height);
+
+        if (width < 400) {
+            entry.target.classList.add("mobile-view");
+        } else {
+            entry.target.classList.remove("mobile-view");
+        }
+    }
+});
+
+resizeObserver.observe(box);
+
+// Stop monitoring:
+// resizeObserver.disconnect();
+

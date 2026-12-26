@@ -1464,3 +1464,37 @@ console.log(bfs(graph, "A"));
 // Output:
 // ["A", "B", "C", "D", "E", "F"]
 
+
+
+//39. Graph Traversal – Depth First Search (DFS)
+
+
+function dfs(graph, start, visited = new Set()) {
+    if (visited.has(start)) {
+        return [];
+    }
+
+    visited.add(start);
+
+    const result = [start];
+
+    for (const neighbor of graph[start] || []) {
+        result.push(...dfs(graph, neighbor, visited));
+    }
+
+    return result;
+}
+
+const graph = {
+    A: ["B", "C"],
+    B: ["D", "E"],
+    C: ["F"],
+    D: [],
+    E: ["F"],
+    F: []
+};
+
+console.log(dfs(graph, "A"));
+
+// Output:
+// ["A", "B", "D", "E", "F", "C"]

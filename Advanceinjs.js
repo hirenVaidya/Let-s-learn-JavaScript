@@ -1362,3 +1362,32 @@ const obj2 = {
 
 console.log(deepEqual(obj1, obj2));
 // true
+
+//36. Function Currying – Functional Programming
+
+
+function curry(fn) {
+    return function curried(...args) {
+        if (args.length >= fn.length) {
+            return fn.apply(this, args);
+        }
+
+        return (...nextArgs) =>
+            curried.apply(this, [...args, ...nextArgs]);
+    };
+}
+
+function calculateTotal(a, b, c) {
+    return a + b + c;
+}
+
+const curriedTotal = curry(calculateTotal);
+
+console.log(curriedTotal(10)(20)(30));
+// 60
+
+console.log(curriedTotal(10, 20)(30));
+// 60
+
+console.log(curriedTotal(10)(20, 30));
+// 60

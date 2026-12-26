@@ -1544,3 +1544,33 @@ console.log(queue.dequeue());
 
 console.log(queue.peek());
 // Medium priority task
+
+//41. BroadcastChannel API – Cross-Tab Communication
+
+
+const channel = new BroadcastChannel("app_channel");
+
+// Send message
+function sendMessage(message) {
+    channel.postMessage({
+        type: "NOTIFICATION",
+        message,
+        timestamp: Date.now()
+    });
+}
+
+// Receive message
+channel.onmessage = event => {
+    console.log("Received message:", event.data);
+
+    if (event.data.type === "NOTIFICATION") {
+        console.log(event.data.message);
+    }
+};
+
+// Send a message
+sendMessage("User logged in successfully");
+
+// Close connection when finished
+// channel.close();
+

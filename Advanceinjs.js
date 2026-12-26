@@ -1708,5 +1708,95 @@ client.connect();
 // Disconnect:
 // client.disconnect();
 
+//45. IndexedDB – Browser Database Management
+
+
+class Database {
+    constructor(databaseName) {
+        this.databaseName = databaseName;
+        this.db = null;
+    }
+
+    async connect() {
+        return new Promise((resolve, reject) => {
+            const request = indexedDB.open(
+                this.databaseName,
+                1
+            );
+
+            request.onupgradeneeded = event => {
+                const db = event.target.result;
+
+                if (!db.objectStoreNames.contains("users")) {
+                    db.createObjectStore("users", {
+                        keyPath: "id",
+                        autoIncrement: true
+                    });
+                }
+            };
+
+            request.onsuccess = event => {
+                this.db = event.target.result;
+                resolve(this.db);
+            };
+
+            request.onerror = () => reject(request.error);
+        });
+    }
+
+    async addUser(user) {
+        return this.execute("readwrite", store => {
+            return store.add(user);
+        });
+    }
+
+    async getUsers() {
+        return this.execute("readonly", store => {
+            return store.getAll();
+        });
+    }
+
+    async deleteUser(id) {
+        return this.execute("readwrite", store => {
+            return store.delete(id);
+        });
+    }
+
+    execute(mode, operation) {
+        return new Promise((resolve, reject) => {
+            const transaction = this.db.transaction(
+                "users",
+                mode
+            );
+
+            const store = transaction.objectStore("users");
+            const request = operation(store);
+
+            request.onsuccess = () => resolve(request.result);
+            request.onerror = () => reject(request.error);
+        });
+    }
+}
+
+async function initializeDatabase() {
+    const database = new Database("DeveloperDB");
+
+    await database.connect();
+
+    await database.addUser({
+        name: "Hiren",
+        role: "JavaScript Developer"
+    });
+
+    const users = await database.getUsers();
+
+    console.log("Stored users:", users);
+
+    // await database.deleteUser(1);
+}
+
+initializeDatabase().catch(console.error);
+
+
 
 

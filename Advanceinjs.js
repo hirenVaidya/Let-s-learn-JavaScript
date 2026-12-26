@@ -1633,4 +1633,80 @@ async function execute() {
 
 execute();
 
+//44. WebSocket Client – Real-Time Communication
+
+
+
+class WebSocketClient {
+    constructor(url) {
+        this.url = url;
+        this.socket = null;
+        this.reconnectAttempts = 0;
+        this.maxRetries = 5;
+        this.shouldReconnect = true;
+    }
+
+    connect() {
+        this.socket = new WebSocket(this.url);
+
+        this.socket.onopen = () => {
+            console.log("WebSocket connected");
+
+            this.reconnectAttempts = 0;
+        };
+
+        this.socket.onmessage = event => {
+            console.log("Server message:", event.data);
+        };
+
+        this.socket.onerror = error => {
+            console.error("WebSocket error:", error);
+        };
+
+        this.socket.onclose = () => {
+            console.log("WebSocket disconnected");
+
+            if (
+                this.shouldReconnect &&
+                this.reconnectAttempts < this.maxRetries
+            ) {
+                const delay = Math.min(
+                    1000 * 2 ** this.reconnectAttempts,
+                    10000
+                );
+
+                this.reconnectAttempts++;
+
+                setTimeout(() => this.connect(), delay);
+            }
+        };
+    }
+
+    send(message) {
+        if (this.socket?.readyState === WebSocket.OPEN) {
+            this.socket.send(JSON.stringify(message));
+        } else {
+            console.log("Connection is not ready");
+        }
+    }
+
+    disconnect() {
+        this.shouldReconnect = false;
+        this.socket?.close();
+    }
+}
+
+const client = new WebSocketClient(
+    "wss://echo.websocket.events"
+);
+
+client.connect();
+
+// Send after connection is established:
+// client.send({ message: "Hello Server" });
+
+// Disconnect:
+// client.disconnect();
+
+
 

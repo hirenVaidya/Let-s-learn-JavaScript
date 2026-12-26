@@ -1311,3 +1311,54 @@ delegate(
         }
     }
 );
+
+//35. Custom Deep Equality Checker
+
+
+function deepEqual(a, b, visited = new WeakMap()) {
+    if (Object.is(a, b)) return true;
+
+    if (
+        typeof a !== "object" ||
+        typeof b !== "object" ||
+        a === null ||
+        b === null
+    ) {
+        return false;
+    }
+
+    if (Object.getPrototypeOf(a) !== Object.getPrototypeOf(b)) {
+        return false;
+    }
+
+    if (visited.get(a) === b) return true;
+
+    visited.set(a, b);
+
+    const keysA = Reflect.ownKeys(a);
+    const keysB = Reflect.ownKeys(b);
+
+    if (keysA.length !== keysB.length) return false;
+
+    return keysA.every(key =>
+        Object.hasOwn(b, key) &&
+        deepEqual(a[key], b[key], visited)
+    );
+}
+
+const obj1 = {
+    name: "Hiren",
+    skills: {
+        frontend: ["JavaScript", "React"]
+    }
+};
+
+const obj2 = {
+    name: "Hiren",
+    skills: {
+        frontend: ["JavaScript", "React"]
+    }
+};
+
+console.log(deepEqual(obj1, obj2));
+// true

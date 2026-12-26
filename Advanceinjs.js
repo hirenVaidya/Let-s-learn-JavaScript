@@ -1391,3 +1391,34 @@ console.log(curriedTotal(10, 20)(30));
 
 console.log(curriedTotal(10)(20, 30));
 // 60
+
+//37. Function Composition – Reusable Logic
+
+
+const compose = (...functions) => {
+    return value => {
+        return functions.reduceRight(
+            (result, fn) => fn(result),
+            value
+        );
+    };
+};
+
+const addFive = num => num + 5;
+
+const multiplyByTwo = num => num * 2;
+
+const subtractThree = num => num - 3;
+
+const calculate = compose(
+    subtractThree,
+    multiplyByTwo,
+    addFive
+);
+
+console.log(calculate(10));
+
+// Execution:
+// 10 + 5 = 15
+// 15 * 2 = 30
+// 30 - 3 = 27

@@ -1078,3 +1078,25 @@ if (window.Worker) {
 } else {
     console.log("Web Workers are not supported");
 }
+
+//31. Intersection Observer – Lazy Loading
+
+const observer = new IntersectionObserver((entries, observer) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            const image = entry.target;
+
+            image.src = image.dataset.src;
+            image.classList.add("loaded");
+
+            observer.unobserve(image);
+        }
+    });
+}, {
+    root: null,
+    threshold: 0.1
+});
+
+document.querySelectorAll("img[data-src]").forEach(image => {
+    observer.observe(image);
+});

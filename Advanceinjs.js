@@ -1,4 +1,4 @@
-
+//1. Debounce Function – Performance Optimization
 function debounce(callback, delay = 500) {
     let timer;
 

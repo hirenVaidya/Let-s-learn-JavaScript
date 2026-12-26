@@ -1100,3 +1100,33 @@ const observer = new IntersectionObserver((entries, observer) => {
 document.querySelectorAll("img[data-src]").forEach(image => {
     observer.observe(image);
 });
+
+
+
+//32. Mutation Observer – DOM Monitoring
+
+const target = document.querySelector("#app");
+
+const observer = new MutationObserver((mutations) => {
+    mutations.forEach(mutation => {
+        console.log("Mutation type:", mutation.type);
+
+        if (mutation.type === "childList") {
+            console.log("DOM children changed");
+        }
+
+        if (mutation.type === "attributes") {
+            console.log("Attribute changed:", mutation.attributeName);
+        }
+    });
+});
+
+observer.observe(target, {
+    childList: true,
+    attributes: true,
+    subtree: true
+});
+
+// Stop observing when no longer needed:
+// observer.disconnect();
+

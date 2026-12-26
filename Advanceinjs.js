@@ -1422,3 +1422,45 @@ console.log(calculate(10));
 // 10 + 5 = 15
 // 15 * 2 = 30
 // 30 - 3 = 27
+
+//38. Graph Traversal – Breadth First Search (BFS)
+
+
+
+function bfs(graph, start) {
+    const visited = new Set([start]);
+    const queue = [start];
+    const result = [];
+
+    let index = 0;
+
+    while (index < queue.length) {
+        const node = queue[index++];
+
+        result.push(node);
+
+        for (const neighbor of graph[node] || []) {
+            if (!visited.has(neighbor)) {
+                visited.add(neighbor);
+                queue.push(neighbor);
+            }
+        }
+    }
+
+    return result;
+}
+
+const graph = {
+    A: ["B", "C"],
+    B: ["D", "E"],
+    C: ["F"],
+    D: [],
+    E: ["F"],
+    F: []
+};
+
+console.log(bfs(graph, "A"));
+
+// Output:
+// ["A", "B", "C", "D", "E", "F"]
+

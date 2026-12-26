@@ -1282,3 +1282,32 @@ storage.set("user", {
 }, 30);
 
 console.log(storage.get("user"));
+
+//34. Custom Event Delegation – Dynamic DOM
+
+
+function delegate(parent, eventType, selector, callback) {
+    parent.addEventListener(eventType, event => {
+        const target = event.target.closest(selector);
+
+        if (target && parent.contains(target)) {
+            callback.call(target, event);
+        }
+    });
+}
+
+const container = document.querySelector("#container");
+
+delegate(
+    container,
+    "click",
+    ".delete-btn",
+    function (event) {
+        const item = this.closest(".item");
+
+        if (item) {
+            item.remove();
+            console.log("Item deleted");
+        }
+    }
+);

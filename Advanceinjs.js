@@ -1227,3 +1227,58 @@ observer.observe(target, {
 // Stop observing when no longer needed:
 // observer.disconnect();
 
+
+//33. Web Storage Manager – LocalStorage and SessionStorage
+
+class StorageManager {
+    constructor(storage = localStorage) {
+        this.storage = storage;
+    }
+
+    set(key, value, expirationMinutes = null) {
+        const item = {
+            value,
+            expiry: expirationMinutes
+                ? Date.now() + expirationMinutes * 60000
+                : null
+        };
+
+        this.storage.setItem(key, JSON.stringify(item));
+    }
+
+    get(key) {
+        const stored = this.storage.getItem(key);
+
+        if (!stored) return null;
+
+        try {
+            const item = JSON.parse(stored);
+
+            if (item.expiry && Date.now() > item.expiry) {
+                this.remove(key);
+                return null;
+            }
+
+            return item.value;
+        } catch {
+            return null;
+        }
+    }
+
+    remove(key) {
+        this.storage.removeItem(key);
+    }
+
+    clear() {
+        this.storage.clear();
+    }
+}
+
+const storage = new StorageManager();
+
+storage.set("user", {
+    name: "Hiren",
+    role: "Developer"
+}, 30);
+
+console.log(storage.get("user"));

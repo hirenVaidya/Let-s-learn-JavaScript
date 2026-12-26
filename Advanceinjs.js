@@ -1498,3 +1498,49 @@ console.log(dfs(graph, "A"));
 
 // Output:
 // ["A", "B", "D", "E", "F", "C"]
+
+
+//40. Priority Queue – Heap Data Structure
+
+
+class PriorityQueue {
+    constructor() {
+        this.items = [];
+    }
+
+    enqueue(value, priority) {
+        this.items.push({ value, priority });
+
+        this.items.sort(
+            (a, b) => a.priority - b.priority
+        );
+    }
+
+    dequeue() {
+        return this.items.shift() || null;
+    }
+
+    peek() {
+        return this.items[0] || null;
+    }
+
+    isEmpty() {
+        return this.items.length === 0;
+    }
+
+    display() {
+        console.log(this.items);
+    }
+}
+
+const queue = new PriorityQueue();
+
+queue.enqueue("Low priority task", 3);
+queue.enqueue("High priority task", 1);
+queue.enqueue("Medium priority task", 2);
+
+console.log(queue.dequeue());
+// High priority task
+
+console.log(queue.peek());
+// Medium priority task

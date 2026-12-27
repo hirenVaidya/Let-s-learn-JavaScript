@@ -1,0 +1,36 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Virtual Scrolling</title>
+    <style>
+        #list {
+            height: 400px;
+            overflow-y: auto;
+            border: 1px solid #888;
+            position: relative;
+        }
+
+        #content {
+            position: relative;
+        }
+
+        .item {
+            height: 40px;
+            box-sizing: border-box;
+            padding: 10px;
+            border-bottom: 1px solid #ddd;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Virtual Scrolling Demo</h2>
+
+    <div id="list">
+        <div id="content"></div>
+    </div>
+
+    <script src="Advanceinjs.js"></script>
+</body>
+</html>

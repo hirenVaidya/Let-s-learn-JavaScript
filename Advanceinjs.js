@@ -2229,3 +2229,74 @@ const notifications = new NotificationSystem(
 );
 
 notifications.connect();
+
+//53. Reusable JavaScript Router
+//router.js
+
+//54. Virtual Scrolling
+//DOM optimization, large datasets, rendering performance.
+
+
+class VirtualList {
+    constructor(container, items, itemHeight = 40) {
+        this.container = container;
+        this.items = items;
+        this.itemHeight = itemHeight;
+
+        this.content = container.querySelector("#content");
+
+        this.content.style.height =
+            `${items.length * itemHeight}px`;
+
+        this.container.addEventListener(
+            "scroll",
+            () => this.render()
+        );
+
+        this.render();
+    }
+
+    render() {
+        const scrollTop = this.container.scrollTop;
+        const visibleCount = Math.ceil(
+            this.container.clientHeight / this.itemHeight
+        );
+
+        const start = Math.max(
+            0,
+            Math.floor(scrollTop / this.itemHeight) - 2
+        );
+
+        const end = Math.min(
+            this.items.length,
+            start + visibleCount + 4
+        );
+
+        const fragment = document.createDocumentFragment();
+
+        for (let i = start; i < end; i++) {
+            const div = document.createElement("div");
+
+            div.className = "item";
+            div.textContent = this.items[i];
+
+            div.style.position = "absolute";
+            div.style.top = `${i * this.itemHeight}px`;
+            div.style.width = "100%";
+
+            fragment.appendChild(div);
+        }
+
+        this.content.replaceChildren(fragment);
+    }
+}
+
+const data = Array.from(
+    { length: 10000 },
+    (_, index) => `User ${index + 1}`
+);
+
+new VirtualList(
+    document.getElementById("list"),
+    data
+);

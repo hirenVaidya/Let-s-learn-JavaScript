@@ -1925,4 +1925,63 @@ store.setState({ theme: "light" });
 unsubscribe();
 
 
+//48. File Upload Manager – Progress Tracking
+
+function uploadFile(file, url) {
+    return new Promise((resolve, reject) => {
+        const xhr = new XMLHttpRequest();
+        const formData = new FormData();
+
+        formData.append("file", file);
+
+        xhr.open("POST", url);
+
+        xhr.upload.onprogress = event => {
+            if (event.lengthComputable) {
+                const progress = (
+                    event.loaded / event.total
+                ) * 100;
+
+                console.log(
+                    `Upload Progress: ${progress.toFixed(2)}%`
+                );
+            }
+        };
+
+        xhr.onload = () => {
+            if (xhr.status >= 200 && xhr.status < 300) {
+                resolve(xhr.responseText);
+            } else {
+                reject(new Error(`Upload failed: ${xhr.status}`));
+            }
+        };
+
+        xhr.onerror = () => reject(new Error("Network error"));
+
+        xhr.onabort = () => reject(new Error("Upload cancelled"));
+
+        xhr.send(formData);
+
+        // Return the XHR instance to allow cancellation.
+    });
+}
+
+const input = document.querySelector("#fileInput");
+
+input.addEventListener("change", async event => {
+    const file = event.target.files[0];
+
+    if (!file) return;
+
+    try {
+        const result = await uploadFile(
+            file,
+            "/api/upload"
+        );
+
+        console.log("Upload completed:", result);
+    } catch (error) {
+        console.error(error.message);
+    }
+});
 

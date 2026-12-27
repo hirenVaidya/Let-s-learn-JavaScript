@@ -2047,3 +2047,69 @@ form.addEventListener("submit", event => {
     }
 });
 
+
+//50. JWT Authentication Client
+
+
+class AuthManager {
+    constructor(baseURL) {
+        this.baseURL = baseURL;
+        this.token = null;
+    }
+
+    async login(email, password) {
+        const response = await fetch(
+            `${this.baseURL}/login`,
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({ email, password })
+            }
+        );
+
+        if (!response.ok) {
+            throw new Error("Login failed");
+        }
+
+        const data = await response.json();
+
+        this.token = data.accessToken;
+
+        return data.user;
+    }
+
+    async getProfile() {
+        if (!this.token) {
+            throw new Error("User is not authenticated");
+        }
+
+        const response = await fetch(
+            `${this.baseURL}/profile`,
+            {
+                headers: {
+                    Authorization: `Bearer ${this.token}`
+                }
+            }
+        );
+
+        if (!response.ok) {
+            throw new Error("Unable to fetch profile");
+        }
+
+        return response.json();
+    }
+
+    logout() {
+        this.token = null;
+    }
+}
+
+const auth = new AuthManager("/api/auth");
+
+// Example:
+// await auth.login("user@example.com", "password");
+// const profile = await auth.getProfile();
+// auth.logout();
+

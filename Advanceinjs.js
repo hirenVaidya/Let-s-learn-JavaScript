@@ -2365,3 +2365,66 @@ const tasks = [1, 2, 3, 4, 5].map(id =>
 );
 
 Promise.all(tasks).then(console.log);
+
+//56. Web Components Library
+
+//58. Reusable API Caching Layer
+
+class APICache {
+    constructor(ttl = 60000) {
+        this.cache = new Map();
+        this.ttl = ttl;
+    }
+
+    async get(url) {
+        const cached = this.cache.get(url);
+
+        if (cached && Date.now() < cached.expiry) {
+            console.log("Cache Hit:", url);
+            return cached.data;
+        }
+
+        console.log("Cache Miss:", url);
+
+        const response = await fetch(url);
+
+        if (!response.ok) {
+            throw new Error(`HTTP Error: ${response.status}`);
+        }
+
+        const data = await response.json();
+
+        this.cache.set(url, {
+            data,
+            expiry: Date.now() + this.ttl
+        });
+
+        return data;
+    }
+
+    clear() {
+        this.cache.clear();
+    }
+
+    remove(url) {
+        this.cache.delete(url);
+    }
+}
+
+const apiCache = new APICache(30000);
+
+async function loadUsers() {
+    try {
+        const users = await apiCache.get(
+            "https://jsonplaceholder.typicode.com/users"
+        );
+
+        console.log(users);
+    } catch (error) {
+        console.error(error.message);
+    }
+}
+
+loadUsers();
+loadUsers();
+

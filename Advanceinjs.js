@@ -1798,5 +1798,85 @@ async function initializeDatabase() {
 initializeDatabase().catch(console.error);
 
 
+//46. Custom HTTP Client – Axios Clone
+
+
+class HttpClient {
+    constructor(baseURL) {
+        this.baseURL = baseURL;
+        this.interceptors = [];
+    }
+
+    addInterceptor(callback) {
+        this.interceptors.push(callback);
+    }
+
+    async request(method, endpoint, data = null, options = {}) {
+        let config = {
+            method,
+            headers: {
+                "Content-Type": "application/json",
+                ...options.headers
+            },
+            ...options
+        };
+
+        for (const interceptor of this.interceptors) {
+            config = await interceptor(config);
+        }
+
+        if (data !== null) {
+            config.body = JSON.stringify(data);
+        }
+
+        const response = await fetch(
+            `${this.baseURL}${endpoint}`,
+            config
+        );
+
+        const result = await response.json().catch(() => null);
+
+        if (!response.ok) {
+            throw new Error(
+                result?.message || `HTTP Error ${response.status}`
+            );
+        }
+
+        return result;
+    }
+
+    get(url, options) {
+        return this.request("GET", url, null, options);
+    }
+
+    post(url, data, options) {
+        return this.request("POST", url, data, options);
+    }
+
+    put(url, data, options) {
+        return this.request("PUT", url, data, options);
+    }
+
+    delete(url, options) {
+        return this.request("DELETE", url, null, options);
+    }
+}
+
+const api = new HttpClient(
+    "https://jsonplaceholder.typicode.com"
+);
+
+api.addInterceptor(async config => {
+    console.log("Request:", config.method);
+    return config;
+});
+
+api.get("/users")
+    .then(console.log)
+    .catch(console.error);
+
+
+    
+
 
 

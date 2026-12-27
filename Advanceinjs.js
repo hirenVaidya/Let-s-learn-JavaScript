@@ -2113,3 +2113,40 @@ const auth = new AuthManager("/api/auth");
 // const profile = await auth.getProfile();
 // auth.logout();
 
+
+//51. Drag-and-Drop File Manager
+
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>File Manager</title>
+    <style>
+        #dropZone {
+            border: 2px dashed #888;
+            padding: 40px;
+            text-align: center;
+            margin: 20px;
+        }
+        .file {
+            padding: 10px;
+            margin: 5px;
+            background: #eee;
+            color: #222;
+        }
+    </style>
+</head>
+<body>
+    <h2>Drag and Drop File Manager</h2>
+
+    <div id="dropZone">
+        Drop files here
+        <input type="file" id="fileInput" multiple>
+    </div>
+
+    <div id="fileList"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+

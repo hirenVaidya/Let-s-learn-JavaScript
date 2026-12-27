@@ -2115,38 +2115,54 @@ const auth = new AuthManager("/api/auth");
 
 
 //51. Drag-and-Drop File Manager
+//html index1.html code
+const dropZone = document.getElementById("dropZone");
+const fileInput = document.getElementById("fileInput");
+const fileList = document.getElementById("fileList");
 
+let files = [];
 
-<!DOCTYPE html>
-<html>
-<head>
-    <title>File Manager</title>
-    <style>
-        #dropZone {
-            border: 2px dashed #888;
-            padding: 40px;
-            text-align: center;
-            margin: 20px;
-        }
-        .file {
-            padding: 10px;
-            margin: 5px;
-            background: #eee;
-            color: #222;
-        }
-    </style>
-</head>
-<body>
-    <h2>Drag and Drop File Manager</h2>
+function addFiles(newFiles) {
+    files.push(...Array.from(newFiles));
+    renderFiles();
+}
 
-    <div id="dropZone">
-        Drop files here
-        <input type="file" id="fileInput" multiple>
-    </div>
+function renderFiles() {
+    fileList.innerHTML = "";
 
-    <div id="fileList"></div>
+    files.forEach((file, index) => {
+        const div = document.createElement("div");
+        div.className = "file";
 
-    <script src="script.js"></script>
-</body>
-</html>
+        const name = document.createElement("span");
+        name.textContent =
+            `${file.name} (${(file.size / 1024).toFixed(2)} KB) `;
+
+        const button = document.createElement("button");
+        button.textContent = "Remove";
+
+        button.addEventListener("click", () => {
+            files.splice(index, 1);
+            renderFiles();
+        });
+
+        div.append(name, button);
+        fileList.appendChild(div);
+    });
+}
+
+fileInput.addEventListener("change", event => {
+    addFiles(event.target.files);
+    fileInput.value = "";
+});
+
+dropZone.addEventListener("dragover", event => {
+    event.preventDefault();
+});
+
+dropZone.addEventListener("drop", event => {
+    event.preventDefault();
+    addFiles(event.dataTransfer.files);
+});
+
 

@@ -2300,3 +2300,68 @@ new VirtualList(
     document.getElementById("list"),
     data
 );
+
+//55. JavaScript Task Scheduler
+
+
+class TaskScheduler {
+    constructor(concurrency = 2) {
+        this.concurrency = concurrency;
+        this.running = 0;
+        this.queue = [];
+    }
+
+    add(task) {
+        return new Promise((resolve, reject) => {
+            this.queue.push({
+                task,
+                resolve,
+                reject
+            });
+
+            this.run();
+        });
+    }
+
+    run() {
+        while (
+            this.running < this.concurrency &&
+            this.queue.length > 0
+        ) {
+            const item = this.queue.shift();
+
+            this.running++;
+
+            Promise.resolve()
+                .then(item.task)
+                .then(item.resolve)
+                .catch(item.reject)
+                .finally(() => {
+                    this.running--;
+                    this.run();
+                });
+        }
+    }
+}
+
+const scheduler = new TaskScheduler(2);
+
+function createTask(id) {
+    return async () => {
+        console.log(`Task ${id} started`);
+
+        await new Promise(resolve =>
+            setTimeout(resolve, 2000)
+        );
+
+        console.log(`Task ${id} completed`);
+
+        return `Result ${id}`;
+    };
+}
+
+const tasks = [1, 2, 3, 4, 5].map(id =>
+    scheduler.add(createTask(id))
+);
+
+Promise.all(tasks).then(console.log);

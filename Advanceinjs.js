@@ -1876,7 +1876,53 @@ api.get("/users")
     .catch(console.error);
 
 
-    
+
+//47. JavaScript State Management Library
+
+function createStore(initialState) {
+    let state = initialState;
+    const listeners = new Set();
+
+    function getState() {
+        return state;
+    }
+
+    function setState(newState) {
+        state = {
+            ...state,
+            ...newState
+        };
+
+        listeners.forEach(listener => listener(state));
+    }
+
+    function subscribe(listener) {
+        listeners.add(listener);
+
+        return () => listeners.delete(listener);
+    }
+
+    return {
+        getState,
+        setState,
+        subscribe
+    };
+}
+
+const store = createStore({
+    user: "Hiren",
+    count: 0,
+    theme: "dark"
+});
+
+const unsubscribe = store.subscribe(state => {
+    console.log("Updated state:", state);
+});
+
+store.setState({ count: 1 });
+store.setState({ theme: "light" });
+
+unsubscribe();
 
 
 

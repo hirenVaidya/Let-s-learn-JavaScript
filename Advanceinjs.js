@@ -1984,4 +1984,66 @@ input.addEventListener("change", async event => {
         console.error(error.message);
     }
 });
+//49. Custom Form Validation Engine
+
+
+class FormValidator {
+    constructor(form) {
+        this.form = form;
+        this.errors = {};
+    }
+
+    required(value) {
+        return value.trim() !== "";
+    }
+
+    isEmail(value) {
+        return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+    }
+
+    minLength(value, length) {
+        return value.length >= length;
+    }
+
+    validate() {
+        this.errors = {};
+
+        const name = this.form.querySelector("#name").value;
+        const email = this.form.querySelector("#email").value;
+        const password = this.form.querySelector("#password").value;
+
+        if (!this.required(name)) {
+            this.errors.name = "Name is required";
+        }
+
+        if (!this.isEmail(email)) {
+            this.errors.email = "Invalid email address";
+        }
+
+        if (!this.minLength(password, 8)) {
+            this.errors.password =
+                "Password must contain at least 8 characters";
+        }
+
+        return {
+            isValid: Object.keys(this.errors).length === 0,
+            errors: this.errors
+        };
+    }
+}
+
+const form = document.querySelector("#registerForm");
+
+form.addEventListener("submit", event => {
+    event.preventDefault();
+
+    const validator = new FormValidator(form);
+    const result = validator.validate();
+
+    if (result.isValid) {
+        console.log("Form submitted successfully");
+    } else {
+        console.log("Validation errors:", result.errors);
+    }
+});
 

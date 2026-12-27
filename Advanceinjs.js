@@ -2166,3 +2166,66 @@ dropZone.addEventListener("drop", event => {
 });
 
 
+//52. Real-Time Notification System
+
+
+class NotificationSystem {
+    constructor(url) {
+        this.url = url;
+        this.socket = null;
+    }
+
+    connect() {
+        this.socket = new WebSocket(this.url);
+
+        this.socket.onopen = () => {
+            console.log("Notification service connected");
+        };
+
+        this.socket.onmessage = event => {
+            const notification = JSON.parse(event.data);
+            this.showNotification(notification);
+        };
+
+        this.socket.onclose = () => {
+            console.log("Connection closed");
+        };
+
+        this.socket.onerror = error => {
+            console.error("WebSocket error:", error);
+        };
+    }
+
+    showNotification(data) {
+        console.log("New Notification:", data.message);
+
+        if ("Notification" in window &&
+            Notification.permission === "granted") {
+            new Notification("New Notification", {
+                body: data.message
+            });
+        }
+    }
+
+    async enableBrowserNotifications() {
+        if ("Notification" in window) {
+            await Notification.requestPermission();
+        }
+    }
+
+    send(message) {
+        if (this.socket?.readyState === WebSocket.OPEN) {
+            this.socket.send(JSON.stringify({ message }));
+        }
+    }
+
+    disconnect() {
+        this.socket?.close();
+    }
+}
+
+const notifications = new NotificationSystem(
+    "ws://localhost:3000"
+);
+
+notifications.connect();

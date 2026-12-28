@@ -2450,3 +2450,41 @@ function demonstrateHoisting() {
 }
 
 demonstrateHoisting();
+
+
+//62. Closures – private variables
+function createBankAccount(initialBalance) {
+    let balance = initialBalance;
+
+    return {
+        deposit(amount) {
+            if (amount <= 0) {
+                throw new Error("Invalid deposit");
+            }
+
+            balance += amount;
+            return balance;
+        },
+
+        withdraw(amount) {
+            if (amount <= 0 || amount > balance) {
+                throw new Error("Invalid withdrawal");
+            }
+
+            balance -= amount;
+            return balance;
+        },
+
+        getBalance() {
+            return balance;
+        }
+    };
+}
+
+const account = createBankAccount(5000);
+
+console.log(account.deposit(1000));
+console.log(account.withdraw(2000));
+console.log(account.getBalance());
+
+// balance is private and cannot be accessed directly

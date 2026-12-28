@@ -2428,3 +2428,25 @@ async function loadUsers() {
 loadUsers();
 loadUsers();
 
+//61. Execution context and hoisting
+
+console.log("Start");
+
+var name = "Hiren";
+
+function greet() {
+    var message = "Hello " + name;
+    console.log(message);
+}
+
+greet();
+
+function demonstrateHoisting() {
+    console.log(age); // undefined
+    var age = 25;
+
+    console.log(city); // ReferenceError if accessed before initialization
+    let city = "Mumbai";
+}
+
+demonstrateHoisting();

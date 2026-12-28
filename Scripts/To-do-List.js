@@ -9,9 +9,8 @@ function rendorTolist(){
         const html = `
         <p>
         ${todo}
-        <button onClick = "todolistHTML.splice(${i});" >Delete</button>
+        <button onClick = "todolistHTML.splice(${i});">Delete</button>
         </p>`; //generating html
-        
         todolistHTML += html;
     }
     document.querySelector('.js-todolist').innerHTML = todolistHTML;

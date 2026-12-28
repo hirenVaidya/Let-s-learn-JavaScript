@@ -2828,3 +2828,6 @@ user = null;
 
 // The garbage collector may eventually reclaim the original object.
 // Garbage collection timing is not guaranteed.
+
+//74. JavaScript security – XSS prevention
+//refer html

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>JavaScript Security</title>
+</head>
+<body>
+
+    <h2>Safe User Comments</h2>
+
+    <input id="comment" placeholder="Write a comment">
+
+    <button id="submit">Submit</button>
+
+    <ul id="comments"></ul>
+
+    <script>
+        const input = document.getElementById("comment");
+        const comments = document.getElementById("comments");
+
+        document.getElementById("submit").addEventListener("click", () => {
+            const value = input.value.trim();
+
+            if (!value || value.length > 300) {
+                alert("Enter a comment between 1 and 300 characters.");
+                return;
+            }
+
+            const li = document.createElement("li");
+
+            // Safe: textContent treats input as text, not HTML.
+            li.textContent = value;
+
+            comments.appendChild(li);
+            input.value = "";
+        });
+    </script>
+
+</body>
+</html>

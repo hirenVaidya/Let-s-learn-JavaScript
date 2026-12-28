@@ -2799,3 +2799,32 @@ events.subscribe("userRegistered", user => {
 });
 
 events.publish("userRegistered", { name: "Hiren" });
+
+//73. Memory management
+// WeakMap stores data associated with object keys
+const userMetadata = new WeakMap();
+
+let user = {
+    id: 1,
+    name: "Hiren"
+};
+
+userMetadata.set(user, {
+    lastLogin: new Date(),
+    role: "Developer"
+});
+
+console.log(userMetadata.get(user));
+
+// WeakSet tracks objects without strongly retaining them
+const activeUsers = new WeakSet();
+
+activeUsers.add(user);
+
+console.log(activeUsers.has(user));
+
+// Remove references when no longer required
+user = null;
+
+// The garbage collector may eventually reclaim the original object.
+// Garbage collection timing is not guaranteed.

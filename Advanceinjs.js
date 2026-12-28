@@ -2571,3 +2571,20 @@ function applyOperation(a, b, operation) {
 const addition = (a, b) => a + b;
 
 console.log(applyOperation(10, 20, addition));
+
+//66. Event loop and microtask queue
+console.log("1. Synchronous start");
+
+setTimeout(() => {
+    console.log("4. setTimeout callback");
+}, 0);
+
+Promise.resolve().then(() => {
+    console.log("3. Promise microtask");
+});
+
+queueMicrotask(() => {
+    console.log("Microtask from queueMicrotask");
+});
+
+console.log("2. Synchronous end");

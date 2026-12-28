@@ -2730,3 +2730,72 @@ registerUser({
     name: "",
     email: "invalid-email"
 });
+
+//72. JavaScript design patterns
+
+// Singleton Pattern
+class Database {
+    static instance;
+
+    constructor() {
+        if (Database.instance) {
+            return Database.instance;
+        }
+
+        this.connected = false;
+        Database.instance = this;
+    }
+
+    connect() {
+        this.connected = true;
+        console.log("Database connected");
+    }
+}
+
+const db1 = new Database();
+const db2 = new Database();
+
+db1.connect();
+
+console.log(db1 === db2); // true
+
+// Factory Pattern
+class User {
+    constructor(name, role) {
+        this.name = name;
+        this.role = role;
+    }
+}
+
+function createUser(name, role) {
+    return new User(name, role);
+}
+
+const admin = createUser("Hiren", "Admin");
+console.log(admin);
+
+// Observer Pattern
+class EventManager {
+    constructor() {
+        this.listeners = {};
+    }
+
+    subscribe(event, callback) {
+        this.listeners[event] ??= [];
+        this.listeners[event].push(callback);
+    }
+
+    publish(event, data) {
+        (this.listeners[event] || []).forEach(callback => {
+            callback(data);
+        });
+    }
+}
+
+const events = new EventManager();
+
+events.subscribe("userRegistered", user => {
+    console.log("Welcome:", user.name);
+});
+
+events.publish("userRegistered", { name: "Hiren" });

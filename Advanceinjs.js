@@ -2592,3 +2592,7 @@ console.log("2. Synchronous end");
 
 //67. DOM event delegation
 //refer html
+
+
+//68. Browser storage – localStorage and sessionStorage
+//refer html

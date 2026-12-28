@@ -2679,3 +2679,54 @@ console.log("Total salary:", totalSalary);
 console.log("Bonus:", calculateBonus(30000, 10));
 
 console.log("Original data:", employees);
+
+//71. Advanced error handling
+class ValidationError extends Error {
+    constructor(message) {
+        super(message);
+        this.name = "ValidationError";
+    }
+}
+
+function validateUser(user) {
+    if (!user.name || user.name.trim() === "") {
+        throw new ValidationError("Name is required");
+    }
+
+    if (!user.email || !user.email.includes("@")) {
+        throw new ValidationError("Valid email is required");
+    }
+
+    return true;
+}
+
+function registerUser(user) {
+    try {
+        validateUser(user);
+
+        console.log("User registered successfully");
+        return true;
+
+    } catch (error) {
+        if (error instanceof ValidationError) {
+            console.error("Validation:", error.message);
+        } else {
+            console.error("Unexpected error:", error);
+        }
+
+        return false;
+
+    } finally {
+        console.log("Registration process completed");
+    }
+}
+
+registerUser({
+    name: "Hiren",
+    email: "hiren@example.com"
+});
+
+registerUser({
+    name: "",
+    email: "invalid-email"
+});

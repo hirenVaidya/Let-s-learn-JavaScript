@@ -2512,3 +2512,33 @@ introduce.apply(employee, ["Pune", "Software Engineer"]);
 const employeeIntro = introduce.bind(employee, "Mumbai");
 
 employeeIntro("Frontend Developer");
+
+//64. Prototype and inheritance
+function Person(name, age) {
+    this.name = name;
+    this.age = age;
+}
+
+Person.prototype.introduce = function () {
+    return `My name is ${this.name} and I am ${this.age}`;
+};
+
+function Developer(name, age, language) {
+    Person.call(this, name, age);
+    this.language = language;
+}
+
+Developer.prototype = Object.create(Person.prototype);
+Developer.prototype.constructor = Developer;
+
+Developer.prototype.writeCode = function () {
+    return `${this.name} is coding in ${this.language}`;
+};
+
+const developer = new Developer("Hiren", 25, "JavaScript");
+
+console.log(developer.introduce());
+console.log(developer.writeCode());
+
+console.log(developer instanceof Person);
+console.log(developer instanceof Developer);

@@ -2831,3 +2831,91 @@ user = null;
 
 //74. JavaScript security – XSS prevention
 //refer html
+
+//75. Build a mini JavaScript testing framework
+const testResults = [];
+
+function test(description, callback) {
+    try {
+        callback();
+
+        testResults.push({
+            description,
+            status: "PASSED"
+        });
+
+    } catch (error) {
+        testResults.push({
+            description,
+            status: "FAILED",
+            error: error.message
+        });
+    }
+}
+
+function expect(actual) {
+    return {
+        toBe(expected) {
+            if (!Object.is(actual, expected)) {
+                throw new Error(
+                    `Expected ${expected}, received ${actual}`
+                );
+            }
+        },
+
+        toEqual(expected) {
+            const actualJSON = JSON.stringify(actual);
+            const expectedJSON = JSON.stringify(expected);
+
+            if (actualJSON !== expectedJSON) {
+                throw new Error("Values are not equal");
+            }
+        },
+
+        toBeTruthy() {
+            if (!actual) {
+                throw new Error("Expected a truthy value");
+            }
+        }
+    };
+}
+
+// Functions to test
+function add(a, b) {
+    return a + b;
+}
+
+function getUser(name) {
+    return {
+        name,
+        active: true
+    };
+}
+
+// Test cases
+test("Addition works correctly", () => {
+    expect(add(10, 20)).toBe(30);
+});
+
+test("User object is created correctly", () => {
+    expect(getUser("Hiren")).toEqual({
+        name: "Hiren",
+        active: true
+    });
+});
+
+test("Boolean value is truthy", () => {
+    expect(true).toBeTruthy();
+});
+
+// Test report
+console.table(testResults);
+
+const passed = testResults.filter(
+    result => result.status === "PASSED"
+).length;
+
+const failed = testResults.length - passed;
+
+console.log(`Passed: ${passed}`);
+console.log(`Failed: ${failed}`);

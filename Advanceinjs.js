@@ -2596,3 +2596,50 @@ console.log("2. Synchronous end");
 
 //68. Browser storage – localStorage and sessionStorage
 //refer html
+
+//69. OOP – classes and encapsulation
+class Employee {
+    #salary;
+
+    constructor(name, salary) {
+        this.name = name;
+        this.#salary = salary;
+    }
+
+    getSalary() {
+        return this.#salary;
+    }
+
+    increaseSalary(amount) {
+        if (amount <= 0) {
+            throw new Error("Increase must be positive");
+        }
+
+        this.#salary += amount;
+    }
+
+    getDetails() {
+        return `${this.name} earns ${this.#salary}`;
+    }
+}
+
+class Developer extends Employee {
+    constructor(name, salary, technology) {
+        super(name, salary);
+        this.technology = technology;
+    }
+
+    work() {
+        return `${this.name} develops applications using ${this.technology}`;
+    }
+}
+
+const developer = new Developer("Hiren", 30000, "JavaScript");
+
+developer.increaseSalary(5000);
+
+console.log(developer.getDetails());
+console.log(developer.work());
+console.log(developer.getSalary());
+
+// console.log(developer.#salary); // SyntaxError

@@ -2542,3 +2542,32 @@ console.log(developer.writeCode());
 
 console.log(developer instanceof Person);
 console.log(developer instanceof Developer);
+
+//65. Currying and higher-order functions
+function calculatePrice(price) {
+    return function (tax) {
+        return function (discount) {
+            const taxAmount = price * tax / 100;
+            const discountAmount = price * discount / 100;
+
+            return price + taxAmount - discountAmount;
+        };
+    };
+}
+
+const productPrice = calculatePrice(1000);
+
+const afterTax = productPrice(18);
+
+const finalPrice = afterTax(10);
+
+console.log("Final price:", finalPrice);
+
+// Higher-order function
+function applyOperation(a, b, operation) {
+    return operation(a, b);
+}
+
+const addition = (a, b) => a + b;
+
+console.log(applyOperation(10, 20, addition));

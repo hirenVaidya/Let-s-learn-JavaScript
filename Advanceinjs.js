@@ -2643,3 +2643,39 @@ console.log(developer.work());
 console.log(developer.getSalary());
 
 // console.log(developer.#salary); // SyntaxError
+
+//70. Functional programming
+const employees = [
+    { name: "Hiren", salary: 30000, department: "IT" },
+    { name: "Rahul", salary: 40000, department: "HR" },
+    { name: "Priya", salary: 50000, department: "IT" },
+    { name: "Amit", salary: 25000, department: "Finance" }
+];
+
+// Filter IT employees
+const itEmployees = employees.filter(
+    employee => employee.department === "IT"
+);
+
+// Increase salary without mutating original objects
+const updatedEmployees = employees.map(employee => ({
+    ...employee,
+    salary: employee.salary * 1.10
+}));
+
+// Calculate total salary
+const totalSalary = employees.reduce(
+    (total, employee) => total + employee.salary,
+    0
+);
+
+// Pure function
+const calculateBonus = (salary, percentage) =>
+    salary * percentage / 100;
+
+console.log(itEmployees);
+console.log(updatedEmployees);
+console.log("Total salary:", totalSalary);
+console.log("Bonus:", calculateBonus(30000, 10));
+
+console.log("Original data:", employees);

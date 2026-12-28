@@ -2588,3 +2588,7 @@ queueMicrotask(() => {
 });
 
 console.log("2. Synchronous end");
+
+
+//67. DOM event delegation
+//refer html

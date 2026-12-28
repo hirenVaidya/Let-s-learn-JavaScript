@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Event Delegation</title>
+</head>
+<body>
+
+    <h2>Task Manager</h2>
+
+    <ul id="taskList">
+        <li>
+            Learn JavaScript
+            <button class="delete">Delete</button>
+        </li>
+
+        <li>
+            Learn React
+            <button class="delete">Delete</button>
+        </li>
+    </ul>
+
+    <input id="taskInput" placeholder="Enter task">
+    <button id="addTask">Add Task</button>
+
+    <script>
+        const taskList = document.getElementById("taskList");
+        const taskInput = document.getElementById("taskInput");
+
+        document.getElementById("addTask").addEventListener("click", () => {
+            const task = taskInput.value.trim();
+
+            if (!task) return;
+
+            const li = document.createElement("li");
+            li.append(document.createTextNode(task + " "));
+
+            const button = document.createElement("button");
+            button.className = "delete";
+            button.textContent = "Delete";
+
+            li.appendChild(button);
+            taskList.appendChild(li);
+
+            taskInput.value = "";
+        });
+
+        taskList.addEventListener("click", (event) => {
+            if (event.target.matches(".delete")) {
+                event.target.closest("li").remove();
+            }
+        });
+    </script>
+
+</body>
+</html>

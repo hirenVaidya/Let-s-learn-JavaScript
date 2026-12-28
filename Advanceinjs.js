@@ -2488,3 +2488,27 @@ console.log(account.withdraw(2000));
 console.log(account.getBalance());
 
 // balance is private and cannot be accessed directly
+
+//63. this, call, apply and bind
+
+const employee = {
+    firstName: "Hiren",
+    lastName: "Vaidya"
+};
+
+function introduce(city, role) {
+    console.log(
+        `${this.firstName} ${this.lastName} works as ${role} in ${city}`
+    );
+}
+
+// call: arguments passed individually
+introduce.call(employee, "Mumbai", "Developer");
+
+// apply: arguments passed as an array
+introduce.apply(employee, ["Pune", "Software Engineer"]);
+
+// bind: returns a new function
+const employeeIntro = introduce.bind(employee, "Mumbai");
+
+employeeIntro("Frontend Developer");

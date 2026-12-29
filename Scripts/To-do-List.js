@@ -17,6 +17,7 @@ function rendorTolist(){
             ${name} ${duedate}
             <button onClick = "
             todolistHTML.splice(${i},1);
+            rendorTolist();
         ">Delete</button>
         </p>`; //generating html
         todolistHTML += html;

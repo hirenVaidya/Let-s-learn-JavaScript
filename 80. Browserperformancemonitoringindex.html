@@ -1,0 +1,56 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Performance Monitoring</title>
+</head>
+<body>
+    <h2>Performance Monitor</h2>
+    <button id="run">Run Task</button>
+    <p id="result"></p>
+
+    <script>
+        const result = document.getElementById("result");
+
+        document.getElementById("run").addEventListener("click", () => {
+            performance.mark("task-start");
+
+            let total = 0;
+
+            for (let i = 0; i < 10_000_000; i++) {
+                total += i;
+            }
+
+            performance.mark("task-end");
+
+            performance.measure(
+                "calculation",
+                "task-start",
+                "task-end"
+            );
+
+            const measurement =
+                performance.getEntriesByName("calculation").at(-1);
+
+            result.textContent =
+                `Total: ${total}, Duration: ${measurement.duration.toFixed(2)} ms`;
+
+            console.table(performance.getEntriesByType("measure"));
+        });
+
+        if ("PerformanceObserver" in window) {
+            const observer = new PerformanceObserver(list => {
+                for (const entry of list.getEntries()) {
+                    console.log("Long task:", entry.duration);
+                }
+            });
+
+            try {
+                observer.observe({ type: "longtask", buffered: true });
+            } catch {
+                console.log("Long task observation is not supported.");
+            }
+        }
+    </script>
+</body>
+</html>

@@ -2974,3 +2974,67 @@ app.listen(3000, () => {
     console.log("Server running on port 3000");
 });
 
+
+//83. Data structures – Trie
+
+class TrieNode {
+    constructor() {
+        this.children = new Map();
+        this.isEnd = false;
+    }
+}
+
+class Trie {
+    constructor() {
+        this.root = new TrieNode();
+    }
+
+    insert(word) {
+        let node = this.root;
+
+        for (const char of word.toLowerCase()) {
+            if (!node.children.has(char)) {
+                node.children.set(char, new TrieNode());
+            }
+
+            node = node.children.get(char);
+        }
+
+        node.isEnd = true;
+    }
+
+    search(word) {
+        const node = this.findNode(word);
+        return node !== null && node.isEnd;
+    }
+
+    startsWith(prefix) {
+        return this.findNode(prefix) !== null;
+    }
+
+    findNode(value) {
+        let node = this.root;
+
+        for (const char of value.toLowerCase()) {
+            if (!node.children.has(char)) {
+                return null;
+            }
+
+            node = node.children.get(char);
+        }
+
+        return node;
+    }
+}
+
+const dictionary = new Trie();
+
+["javascript", "java", "python", "react"].forEach(word => {
+    dictionary.insert(word);
+});
+
+console.log(dictionary.search("java"));       // true
+console.log(dictionary.search("jav"));        // false
+console.log(dictionary.startsWith("jav"));    // true
+console.log(dictionary.startsWith("py"));     // true
+

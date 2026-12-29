@@ -2920,4 +2920,57 @@ const failed = testResults.length - passed;
 console.log(`Passed: ${passed}`);
 console.log(`Failed: ${failed}`);
 
-//
+//82-web-security
+
+const express = require("express");
+const cors = require("cors");
+const helmet = require("helmet");
+
+const app = express();
+
+app.use(express.json());
+
+app.use(helmet());
+
+app.use(cors({
+    origin: "http://localhost:5173",
+    methods: ["GET", "POST"],
+    allowedHeaders: ["Content-Type", "X-CSRF-Token"]
+}));
+
+let balance = 1000;
+let csrfToken = "demo-token-change-this";
+
+app.get("/api/balance", (req, res) => {
+    res.json({ balance });
+});
+
+app.post("/api/transfer", (req, res) => {
+    const token = req.get("X-CSRF-Token");
+
+    if (token !== csrfToken) {
+        return res.status(403).json({
+            error: "Invalid CSRF token"
+        });
+    }
+
+    const amount = Number(req.body.amount);
+
+    if (!Number.isFinite(amount) || amount <= 0 || amount > balance) {
+        return res.status(400).json({
+            error: "Invalid transfer amount"
+        });
+    }
+
+    balance -= amount;
+
+    res.json({
+        message: "Transfer simulated",
+        remainingBalance: balance
+    });
+});
+
+app.listen(3000, () => {
+    console.log("Server running on port 3000");
+});
+

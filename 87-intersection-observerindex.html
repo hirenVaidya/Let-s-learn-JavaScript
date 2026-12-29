@@ -1,0 +1,57 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Lazy Loading Images</title>
+
+    <style>
+        body {
+            font-family: Arial;
+        }
+
+        img {
+            display: block;
+            width: 350px;
+            height: 220px;
+            object-fit: cover;
+            margin: 30px 0;
+            background: #ddd;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Lazy Loading Gallery</h2>
+
+    <img data-src="https://picsum.photos/id/1015/600/400" alt="Mountain">
+    <img data-src="https://picsum.photos/id/1016/600/400" alt="Nature">
+    <img data-src="https://picsum.photos/id/1018/600/400" alt="Landscape">
+    <img data-src="https://picsum.photos/id/1020/600/400" alt="Forest">
+
+    <script>
+        const images = document.querySelectorAll("img[data-src]");
+
+        const observer = new IntersectionObserver(
+            (entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const image = entry.target;
+
+                        image.src = image.dataset.src;
+                        image.removeAttribute("data-src");
+
+                        observer.unobserve(image);
+                    }
+                });
+            },
+            {
+                rootMargin: "100px"
+            }
+        );
+
+        images.forEach(image => observer.observe(image));
+    </script>
+
+</body>
+</html>

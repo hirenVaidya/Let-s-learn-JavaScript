@@ -1,15 +1,24 @@
 
-const myarray =[];
+const myarray =[ {
+    name :'',
+    duedate : ''
+}]; 
 
 function rendorTolist(){
     let todolistHTML = '';
     
     for (let i = 0; i< myarray.length; i++){
-        const todo = myarray[i];
+        const todoobject = myarray[i];
+       // const name = todoobject.name;
+       // const duedate = todoobject.duedate;
+        const {name,duedate } = todoobject; //this called deconstruct in 
+
         const html = `
         <p>
-        ${todo}
-        <button onClick = "todolistHTML.splice(${i});">Delete</button>
+            ${name} ${duedate}
+            <button onClick = "
+            todolistHTML.splice(${i},1);
+        ">Delete</button>
         </p>`; //generating html
         todolistHTML += html;
     }

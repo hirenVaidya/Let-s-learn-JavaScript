@@ -26,11 +26,8 @@ function rendorTolist(){
 
 function Addingtodolist(){
     const name = document.querySelector('.js-name-input').value;
-    console.log(name);
     const duedate = document.querySelector('.js-due-date-input').value;
-    console.log(duedate);
     myarray.push({name : name, duedate : duedate});
-    console.log(myarray);
     document.querySelector('.js-name-input').value  = '';
     document.querySelector('.js-due-date-input').value = '';
     rendorTolist();

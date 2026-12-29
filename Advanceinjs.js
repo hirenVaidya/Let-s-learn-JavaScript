@@ -3086,3 +3086,25 @@ function dfs(graph, start, visited = new Set(), result = []) {
 console.log("BFS:", bfs(graph, "A"));
 console.log("DFS:", dfs(graph, "A"));
 
+
+//85. Node.js event loop and asynchronous operations
+
+console.log("1. Synchronous start");
+
+setTimeout(() => {
+    console.log("5. Timer callback");
+}, 0);
+
+setImmediate(() => {
+    console.log("6. Immediate callback");
+});
+
+Promise.resolve().then(() => {
+    console.log("4. Promise callback");
+});
+
+process.nextTick(() => {
+    console.log("3. Next tick callback");
+});
+
+console.log("2. Synchronous end");

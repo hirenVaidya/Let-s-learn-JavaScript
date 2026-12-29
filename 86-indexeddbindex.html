@@ -1,0 +1,107 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>IndexedDB Notes App</title>
+</head>
+<body>
+    <h2>My Notes</h2>
+
+    <input id="noteInput" placeholder="Enter a note">
+    <button id="saveBtn">Save Note</button>
+
+    <ul id="notesList"></ul>
+
+    <script>
+        let database;
+
+        const request = indexedDB.open("NotesDatabase", 1);
+
+        request.onupgradeneeded = event => {
+            database = event.target.result;
+
+            database.createObjectStore("notes", {
+                keyPath: "id",
+                autoIncrement: true
+            });
+        };
+
+        request.onsuccess = event => {
+            database = event.target.result;
+            displayNotes();
+        };
+
+        request.onerror = () => {
+            console.error("Database initialization failed");
+        };
+
+        function saveNote(note) {
+            const transaction = database.transaction(
+                "notes",
+                "readwrite"
+            );
+
+            transaction.objectStore("notes").add({
+                content: note,
+                createdAt: new Date().toISOString()
+            });
+
+            transaction.oncomplete = displayNotes;
+            transaction.onerror = () => {
+                console.error("Could not save note");
+            };
+        }
+
+        function displayNotes() {
+            const transaction = database.transaction(
+                "notes",
+                "readonly"
+            );
+
+            const store = transaction.objectStore("notes");
+            const getRequest = store.getAll();
+
+            getRequest.onsuccess = () => {
+                const list = document.getElementById("notesList");
+                list.replaceChildren();
+
+                getRequest.result.forEach(note => {
+                    const li = document.createElement("li");
+                    li.textContent = note.content;
+
+                    const button = document.createElement("button");
+                    button.textContent = "Delete";
+
+                    button.addEventListener("click", () => {
+                        deleteNote(note.id);
+                    });
+
+                    li.append(" ", button);
+                    list.appendChild(li);
+                });
+            };
+        }
+
+        function deleteNote(id) {
+            const transaction = database.transaction(
+                "notes",
+                "readwrite"
+            );
+
+            transaction.objectStore("notes").delete(id);
+            transaction.oncomplete = displayNotes;
+        }
+
+        document.getElementById("saveBtn").addEventListener("click", () => {
+            const input = document.getElementById("noteInput");
+            const note = input.value.trim();
+
+            if (!note || !database) return;
+
+            saveNote(note);
+            input.value = "";
+        });
+    </script>
+</body>
+</html>

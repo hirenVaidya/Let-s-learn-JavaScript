@@ -3038,3 +3038,51 @@ console.log(dictionary.search("jav"));        // false
 console.log(dictionary.startsWith("jav"));    // true
 console.log(dictionary.startsWith("py"));     // true
 
+
+//84. Graph algorithms – BFS and DFS
+
+const graph = {
+    A: ["B", "C"],
+    B: ["D", "E"],
+    C: ["F"],
+    D: [],
+    E: ["F"],
+    F: []
+};
+
+function bfs(graph, start) {
+    const visited = new Set([start]);
+    const queue = [start];
+    const result = [];
+
+    while (queue.length > 0) {
+        const node = queue.shift();
+        result.push(node);
+
+        for (const neighbour of graph[node]) {
+            if (!visited.has(neighbour)) {
+                visited.add(neighbour);
+                queue.push(neighbour);
+            }
+        }
+    }
+
+    return result;
+}
+
+function dfs(graph, start, visited = new Set(), result = []) {
+    if (visited.has(start)) return result;
+
+    visited.add(start);
+    result.push(start);
+
+    for (const neighbour of graph[start]) {
+        dfs(graph, neighbour, visited, result);
+    }
+
+    return result;
+}
+
+console.log("BFS:", bfs(graph, "A"));
+console.log("DFS:", dfs(graph, "A"));
+

@@ -1,0 +1,67 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Accessible Task Manager</title>
+</head>
+<body>
+    <main>
+        <h1>Accessible Task Manager</h1>
+
+        <form id="taskForm">
+            <label for="taskInput">Task name</label>
+            <input
+                id="taskInput"
+                type="text"
+                required
+                aria-describedby="help"
+            >
+
+            <p id="help">Enter a task and press Add.</p>
+
+            <button type="submit">Add Task</button>
+        </form>
+
+        <h2>Your tasks</h2>
+        <ul id="taskList" aria-live="polite"></ul>
+    </main>
+
+    <script>
+        const form = document.getElementById("taskForm");
+        const input = document.getElementById("taskInput");
+        const list = document.getElementById("taskList");
+
+        form.addEventListener("submit", event => {
+            event.preventDefault();
+
+            const value = input.value.trim();
+
+            if (!value) return;
+
+            const item = document.createElement("li");
+            const text = document.createElement("span");
+            const remove = document.createElement("button");
+
+            text.textContent = value;
+            remove.textContent = "Remove";
+            remove.type = "button";
+            remove.setAttribute(
+                "aria-label",
+                `Remove task: ${value}`
+            );
+
+            remove.addEventListener("click", () => {
+                item.remove();
+                input.focus();
+            });
+
+            item.append(text, " ", remove);
+            list.appendChild(item);
+
+            input.value = "";
+            input.focus();
+        });
+    </script>
+</body>
+</html>

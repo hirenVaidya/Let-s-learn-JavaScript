@@ -179,3 +179,78 @@ applicationForm.addEventListener("submit", event => {
     updateFormMode();
     renderApplications();
 });
+
+
+function createApplicationCard(application) {
+    const card = document.createElement("article");
+    card.className = "application-card";
+    card.dataset.id = application.id;
+
+    const heading = document.createElement("h3");
+    heading.textContent = application.company;
+
+    const role = document.createElement("p");
+    role.textContent = `Role: ${application.role}`;
+
+    const location = document.createElement("p");
+    location.textContent = `Location: ${application.location || "Not specified"}`;
+
+    const salary = document.createElement("p");
+    salary.textContent = `Expected salary: ${
+        application.salary ? application.salary + " LPA" : "Not specified"
+    }`;
+
+    const date = document.createElement("p");
+    date.textContent = `Applied: ${formatDate(application.appliedDate)}`;
+
+    const notes = document.createElement("p");
+    notes.textContent = `Notes: ${application.notes || "No notes"}`;
+
+    const badge = document.createElement("span");
+    badge.className = "badge";
+    badge.textContent = application.status;
+
+    const actions = document.createElement("div");
+    actions.className = "card-actions";
+
+    const editButton = document.createElement("button");
+    editButton.type = "button";
+    editButton.dataset.action = "edit";
+    editButton.textContent = "Edit";
+
+    const deleteButton = document.createElement("button");
+    deleteButton.type = "button";
+    deleteButton.dataset.action = "delete";
+    deleteButton.className = "danger";
+    deleteButton.textContent = "Delete";
+
+    const statusSelect = document.createElement("select");
+    statusSelect.dataset.action = "status";
+    statusSelect.setAttribute(
+        "aria-label",
+        `Update status for ${application.company}`
+    );
+
+    ["Applied", "Interview", "Offer", "Rejected"].forEach(status => {
+        const option = document.createElement("option");
+        option.value = status;
+        option.textContent = status;
+        option.selected = status === application.status;
+        statusSelect.appendChild(option);
+    });
+
+    actions.append(statusSelect, editButton, deleteButton);
+
+    card.append(
+        heading,
+        role,
+        location,
+        salary,
+        date,
+        notes,
+        badge,
+        actions
+    );
+
+    return card;
+}

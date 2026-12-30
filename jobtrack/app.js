@@ -130,3 +130,52 @@ function validateApplication(data) {
 
     return null;
 }
+
+
+applicationForm.addEventListener("submit", event => {
+    event.preventDefault();
+
+    const data = {
+        company: getFormValue("company"),
+        role: getFormValue("role"),
+        location: getFormValue("location"),
+        salary: getFormValue("salary"),
+        appliedDate: getFormValue("appliedDate"),
+        status: getFormValue("status"),
+        notes: getFormValue("notes")
+    };
+
+    const error = validateApplication(data);
+
+    if (error) {
+        formError.textContent = error;
+        return;
+    }
+
+    formError.textContent = "";
+
+    if (editingId) {
+        applications = applications.map(application =>
+            application.id === editingId
+                ? { ...application, ...data }
+                : application
+        );
+
+        showToast("Application updated successfully!");
+    } else {
+        applications.push({
+            id: generateId(),
+            ...data,
+            createdAt: new Date().toISOString()
+        });
+
+        showToast("Application added successfully!");
+    }
+
+    if (!saveApplications()) return;
+
+    applicationForm.reset();
+    editingId = null;
+    updateFormMode();
+    renderApplications();
+});

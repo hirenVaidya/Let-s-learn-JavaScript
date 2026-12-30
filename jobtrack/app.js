@@ -94,3 +94,39 @@ function formatDate(date) {
 function getFormValue(id) {
     return document.getElementById(id).value.trim();
 }
+
+
+
+function validateApplication(data) {
+    if (!data.company || !data.role) {
+        return "Company and job role are required.";
+    }
+
+    if (!data.appliedDate) {
+        return "Application date is required.";
+    }
+
+    if (data.appliedDate > new Date().toISOString().slice(0, 10)) {
+        return "Application date cannot be in the future.";
+    }
+
+    if (
+        data.salary !== "" &&
+        (!Number.isFinite(Number(data.salary)) || Number(data.salary) < 0)
+    ) {
+        return "Please enter a valid salary.";
+    }
+
+    const allowedStatuses = [
+        "Applied",
+        "Interview",
+        "Offer",
+        "Rejected"
+    ];
+
+    if (!allowedStatuses.includes(data.status)) {
+        return "Invalid application status.";
+    }
+
+    return null;
+}

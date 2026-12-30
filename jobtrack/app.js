@@ -363,3 +363,18 @@ function searchApplications(items) {
         );
     });
 }
+
+
+function getFilteredApplications() {
+    let result = searchApplications(applications);
+
+    const selectedStatus = filterStatus.value;
+
+    if (selectedStatus !== "All") {
+        result = result.filter(
+            application => application.status === selectedStatus
+        );
+    }
+
+    return sortApplications(result);
+}

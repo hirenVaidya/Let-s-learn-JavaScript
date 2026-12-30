@@ -327,3 +327,24 @@ applicationList.addEventListener("click", event => {
         });
     }
 });
+
+
+applicationList.addEventListener("change", event => {
+    const select = event.target.closest('select[data-action="status"]');
+
+    if (!select) return;
+
+    const card = select.closest(".application-card");
+    const id = card.dataset.id;
+
+    applications = applications.map(application =>
+        application.id === id
+            ? { ...application, status: select.value }
+            : application
+    );
+
+    saveApplications();
+    renderApplications();
+
+    showToast("Application status updated.");
+});

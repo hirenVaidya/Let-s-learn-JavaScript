@@ -422,3 +422,81 @@ function renderStatistics() {
     document.getElementById("rejectedCount").textContent =
         counts.Rejected || 0;
 }
+
+document.getElementById("exportButton").addEventListener("click", () => {
+    const blob = new Blob(
+        [JSON.stringify(applications, null, 2)],
+        { type: "application/json" }
+    );
+
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+
+    link.href = url;
+    link.download = "jobtrack-backup.json";
+    link.click();
+
+    URL.revokeObjectURL(url);
+
+    showToast("Backup downloaded.");
+});
+
+document.getElementById("importFile").addEventListener("change", event => {
+    const file = event.target.files[0];
+
+    if (!file) return;
+
+    const reader = new FileReader();
+
+    reader.onload = () => {
+        try {
+            const imported = JSON.parse(reader.result);
+
+            if (!Array.isArray(imported)) {
+                throw new Error("Invalid backup format");
+            }
+
+            const validStatuses = [
+                "Applied", "Interview", "Offer", "Rejected"
+            ];
+
+            const valid = imported.every(item =>
+                item &&
+                typeof item.id === "string" &&
+                typeof item.company === "string" &&
+                typeof item.role === "string" &&
+                typeof item.appliedDate === "string" &&
+                validStatuses.includes(item.status)
+            );
+
+            if (!valid) {
+                throw new Error("Backup contains invalid applications");
+            }
+
+            const confirmed = confirm(
+                "Importing will replace your current applications. Continue?"
+            );
+
+            if (!confirmed) return;
+
+            applications = imported;
+
+            if (saveApplications()) {
+                renderApplications();
+                showToast("Backup imported successfully.");
+            }
+        } catch (error) {
+            showToast(`Import failed: ${error.message}`);
+        } finally {
+            event.target.value = "";
+        }
+    };
+
+    reader.onerror = () => {
+        showToast("Could not read the selected file.");
+        event.target.value = "";
+    };
+
+    reader.readAsText(file);
+});
+

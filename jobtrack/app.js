@@ -402,3 +402,23 @@ function sortApplications(items) {
 
     return result;
 }
+
+
+function renderStatistics() {
+    const total = applications.length;
+
+    const counts = applications.reduce((result, application) => {
+        result[application.status] =
+            (result[application.status] || 0) + 1;
+
+        return result;
+    }, {});
+
+    document.getElementById("totalCount").textContent = total;
+    document.getElementById("interviewCount").textContent =
+        counts.Interview || 0;
+    document.getElementById("offerCount").textContent =
+        counts.Offer || 0;
+    document.getElementById("rejectedCount").textContent =
+        counts.Rejected || 0;
+}

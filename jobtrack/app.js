@@ -72,3 +72,25 @@ function saveApplications() {
         return false;
     }
 }
+
+
+function generateId() {
+    return crypto.randomUUID();
+}
+
+function formatDate(date) {
+    if (!date) return "Not provided";
+
+    return new Date(date + "T00:00:00").toLocaleDateString(
+        "en-IN",
+        {
+            day: "2-digit",
+            month: "short",
+            year: "numeric"
+        }
+    );
+}
+
+function getFormValue(id) {
+    return document.getElementById(id).value.trim();
+}

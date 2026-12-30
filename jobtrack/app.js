@@ -254,3 +254,28 @@ function createApplicationCard(application) {
 
     return card;
 }
+
+
+function renderApplications() {
+    applicationList.replaceChildren();
+
+    const filteredApplications = getFilteredApplications();
+
+    document.getElementById("resultCount").textContent =
+        `${filteredApplications.length} results`;
+
+    if (filteredApplications.length === 0) {
+        const empty = document.createElement("p");
+        empty.className = "empty-state";
+        empty.textContent = "No applications found.";
+        applicationList.appendChild(empty);
+    } else {
+        filteredApplications.forEach(application => {
+            applicationList.appendChild(
+                createApplicationCard(application)
+            );
+        });
+    }
+
+    renderStatistics();
+}

@@ -348,3 +348,18 @@ applicationList.addEventListener("change", event => {
 
     showToast("Application status updated.");
 });
+
+
+function searchApplications(items) {
+    const query = searchInput.value.trim().toLowerCase();
+
+    if (!query) return items;
+
+    return items.filter(application => {
+        return (
+            application.company.toLowerCase().includes(query) ||
+            application.role.toLowerCase().includes(query) ||
+            application.location.toLowerCase().includes(query)
+        );
+    });
+}

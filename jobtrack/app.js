@@ -378,3 +378,27 @@ function getFilteredApplications() {
 
     return sortApplications(result);
 }
+
+function sortApplications(items) {
+    const result = [...items];
+
+    if (sortBy.value === "newest") {
+        return result.sort(
+            (a, b) => b.appliedDate.localeCompare(a.appliedDate)
+        );
+    }
+
+    if (sortBy.value === "oldest") {
+        return result.sort(
+            (a, b) => a.appliedDate.localeCompare(b.appliedDate)
+        );
+    }
+
+    if (sortBy.value === "company") {
+        return result.sort(
+            (a, b) => a.company.localeCompare(b.company)
+        );
+    }
+
+    return result;
+}

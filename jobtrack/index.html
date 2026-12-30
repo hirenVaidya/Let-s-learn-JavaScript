@@ -1,0 +1,145 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Track job applications and interview progress with JobTrack.">
+    <title>JobTrack - Application Manager</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
+</head>
+<body>
+    <header class="header">
+        <h1>JobTrack</h1>
+        <p>Manage your job search in one place.</p>
+    </header>
+
+    <main class="container">
+        <section class="stats" aria-label="Application statistics">
+            <article class="stat-card">
+                <span>Total applications</span>
+                <strong id="totalCount">0</strong>
+            </article>
+            <article class="stat-card">
+                <span>Interviews</span>
+                <strong id="interviewCount">0</strong>
+            </article>
+            <article class="stat-card">
+                <span>Offers</span>
+                <strong id="offerCount">0</strong>
+            </article>
+            <article class="stat-card">
+                <span>Rejected</span>
+                <strong id="rejectedCount">0</strong>
+            </article>
+        </section>
+
+        <section class="panel">
+            <h2 id="formHeading">Add an application</h2>
+
+            <form id="applicationForm">
+                <div class="form-grid">
+                    <label>
+                        Company *
+                        <input id="company" required maxlength="100"
+                            placeholder="Company name">
+                    </label>
+
+                    <label>
+                        Job role *
+                        <input id="role" required maxlength="100"
+                            placeholder="Frontend Developer">
+                    </label>
+
+                    <label>
+                        Location
+                        <input id="location" maxlength="100"
+                            placeholder="Mumbai">
+                    </label>
+
+                    <label>
+                        Expected salary (LPA)
+                        <input id="salary" type="number" min="0"
+                            step="0.1" placeholder="6">
+                    </label>
+
+                    <label>
+                        Application date *
+                        <input id="appliedDate" type="date" required>
+                    </label>
+
+                    <label>
+                        Status
+                        <select id="status">
+                            <option value="Applied">Applied</option>
+                            <option value="Interview">Interview</option>
+                            <option value="Offer">Offer</option>
+                            <option value="Rejected">Rejected</option>
+                        </select>
+                    </label>
+                </div>
+
+                <label>
+                    Notes
+                    <textarea id="notes" rows="3"
+                        maxlength="1000"
+                        placeholder="Recruiter details, interview notes..."></textarea>
+                </label>
+
+                <div class="form-actions">
+                    <button type="submit" id="submitButton">Save application</button>
+                    <button type="button" id="cancelEdit" class="secondary" hidden>
+                        Cancel edit
+                    </button>
+                </div>
+
+                <p id="formError" class="error" role="alert"></p>
+            </form>
+        </section>
+
+        <section class="panel">
+            <div class="toolbar">
+                <input id="searchInput" type="search"
+                    placeholder="Search company or role..."
+                    aria-label="Search applications">
+
+                <select id="filterStatus" aria-label="Filter by status">
+                    <option value="All">All statuses</option>
+                    <option value="Applied">Applied</option>
+                    <option value="Interview">Interview</option>
+                    <option value="Offer">Offer</option>
+                    <option value="Rejected">Rejected</option>
+                </select>
+
+                <select id="sortBy" aria-label="Sort applications">
+                    <option value="newest">Newest first</option>
+                    <option value="oldest">Oldest first</option>
+                    <option value="company">Company A–Z</option>
+                </select>
+            </div>
+
+            <div class="list-heading">
+                <h2>Your applications</h2>
+                <span id="resultCount">0 results</span>
+            </div>
+
+            <div id="applicationList" class="application-list"></div>
+        </section>
+
+        <section class="panel">
+            <h2>Backup your data</h2>
+            <div class="form-actions">
+                <button id="exportButton" type="button">Export JSON</button>
+                <label class="file-label">
+                    Import JSON
+                    <input id="importFile" type="file"
+                        accept=".json,application/json">
+                </label>
+            </div>
+        </section>
+    </main>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

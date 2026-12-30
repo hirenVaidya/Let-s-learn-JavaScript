@@ -500,3 +500,50 @@ document.getElementById("importFile").addEventListener("change", event => {
     reader.readAsText(file);
 });
 
+
+function updateFormMode() {
+    const isEditing = Boolean(editingId);
+
+    document.getElementById("formHeading").textContent =
+        isEditing ? "Edit application" : "Add an application";
+
+    document.getElementById("submitButton").textContent =
+        isEditing ? "Update application" : "Save application";
+
+    document.getElementById("cancelEdit").hidden = !isEditing;
+}
+
+function showToast(message) {
+    toast.textContent = message;
+    toast.classList.add("show");
+
+    clearTimeout(toastTimer);
+
+    toastTimer = setTimeout(() => {
+        toast.classList.remove("show");
+    }, 2500);
+}
+
+document.getElementById("cancelEdit").addEventListener("click", () => {
+    applicationForm.reset();
+    editingId = null;
+    formError.textContent = "";
+    updateFormMode();
+});
+
+searchInput.addEventListener("input", renderApplications);
+filterStatus.addEventListener("change", renderApplications);
+sortBy.addEventListener("change", renderApplications);
+
+function initializeApp() {
+    loadApplications();
+
+    document.getElementById("appliedDate").value =
+        new Date().toISOString().slice(0, 10);
+
+    updateFormMode();
+    renderApplications();
+}
+
+initializeApp();
+

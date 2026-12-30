@@ -279,3 +279,51 @@ function renderApplications() {
 
     renderStatistics();
 }
+
+
+applicationList.addEventListener("click", event => {
+    const button = event.target.closest("button[data-action]");
+
+    if (!button) return;
+
+    const card = button.closest(".application-card");
+    const id = card.dataset.id;
+
+    if (button.dataset.action === "delete") {
+        const confirmed = confirm(
+            "Are you sure you want to delete this application?"
+        );
+
+        if (!confirmed) return;
+
+        applications = applications.filter(
+            application => application.id !== id
+        );
+
+        saveApplications();
+        renderApplications();
+        showToast("Application deleted.");
+    }
+
+    if (button.dataset.action === "edit") {
+        const application = applications.find(
+            item => item.id === id
+        );
+
+        if (!application) return;
+
+        editingId = id;
+
+        Object.keys(application).forEach(key => {
+            const field = document.getElementById(key);
+
+            if (field) field.value = application[key] ?? "";
+        });
+
+        updateFormMode();
+
+        applicationForm.scrollIntoView({
+            behavior: "smooth"
+        });
+    }
+});

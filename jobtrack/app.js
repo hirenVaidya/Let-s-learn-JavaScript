@@ -438,6 +438,38 @@ setTheme(localStorage.getItem("jobtrack_theme") || "light");
 
 
 
+document.addEventListener("keydown", event => {
+    const target = event.target;
+
+    const isTyping =
+        target.matches("input, textarea, select") ||
+        target.isContentEditable;
+
+    // Ctrl + K: Search applications
+    if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
+        event.preventDefault();
+        searchInput.focus();
+    }
+
+    // Escape: Cancel editing
+    if (event.key === "Escape" && editingId) {
+        applicationForm.reset();
+        editingId = null;
+        formError.textContent = "";
+        updateFormMode();
+    }
+
+    // Ctrl + Enter: Submit the application form
+    if (
+        (event.ctrlKey || event.metaKey) &&
+        event.key === "Enter" &&
+        !isTyping
+    ) {
+        applicationForm.requestSubmit();
+    }
+});
+
+
 
 applicationList.addEventListener("click", event => {
     const button = event.target.closest("button[data-action]");

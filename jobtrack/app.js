@@ -362,6 +362,18 @@ function calculateSalaryAnalytics() {
 }
 
 
+const favoriteButton = document.createElement("button");
+
+favoriteButton.type = "button";
+favoriteButton.dataset.action = "favorite";
+
+favoriteButton.textContent = application.favorite
+    ? "★ Favourite"
+    : "☆ Favourite";
+
+favoriteButton.className = "secondary";
+
+
 
 applicationList.addEventListener("click", event => {
     const button = event.target.closest("button[data-action]");

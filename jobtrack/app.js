@@ -535,6 +535,40 @@ searchInput.addEventListener("input", renderApplications);
 filterStatus.addEventListener("change", renderApplications);
 sortBy.addEventListener("change", renderApplications);
 
+
+
+applicationList.addEventListener("change", event => {
+    const select = event.target.closest('select[data-action="status"]');
+    if (!select) return;
+
+    const card = select.closest(".application-card");
+    const id = card.dataset.id;
+
+    applications = applications.map(application => {
+        if (application.id !== id) return application;
+
+        const history = application.statusHistory || [];
+
+        return {
+            ...application,
+            status: select.value,
+            statusHistory: [
+                ...history,
+                {
+                    status: select.value,
+                    changedAt: new Date().toISOString()
+                }
+            ]
+        };
+    });
+
+    saveApplications();
+    renderApplications();
+    showToast("Status history updated.");
+});
+
+
+
 function initializeApp() {
     loadApplications();
 

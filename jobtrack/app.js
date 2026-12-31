@@ -490,6 +490,30 @@ function getApplicationAge(appliedDate) {
 }
 
 
+function searchApplications(items) {
+    const query = searchInput.value.trim().toLowerCase();
+
+    if (!query) return items;
+
+    return items.filter(application => {
+        const searchableFields = [
+            application.company,
+            application.role,
+            application.location,
+            application.notes,
+            application.status,
+            application.priority
+        ];
+
+        return searchableFields.some(value =>
+            String(value || "")
+                .toLowerCase()
+                .includes(query)
+        );
+    });
+}
+
+
 
 applicationList.addEventListener("click", event => {
     const button = event.target.closest("button[data-action]");

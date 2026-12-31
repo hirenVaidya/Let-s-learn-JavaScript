@@ -514,6 +514,48 @@ function searchApplications(items) {
 }
 
 
+function logActivity(action, application) {
+    const activity = {
+        id: generateId(),
+        action,
+        company: application.company,
+        role: application.role,
+        timestamp: new Date().toISOString()
+    };
+
+    const activities = JSON.parse(
+        localStorage.getItem("jobtrack_activity") || "[]"
+    );
+
+    activities.unshift(activity);
+
+    localStorage.setItem(
+        "jobtrack_activity",
+        JSON.stringify(activities.slice(0, 100))
+    );
+
+    return activity;
+}
+
+function getActivityLog() {
+    try {
+        return JSON.parse(
+            localStorage.getItem("jobtrack_activity") || "[]"
+        );
+    } catch {
+        return [];
+    }
+}
+
+function displayActivityLog() {
+    const activities = getActivityLog();
+
+    console.table(activities);
+
+    return activities;
+}
+
+
 
 applicationList.addEventListener("click", event => {
     const button = event.target.closest("button[data-action]");

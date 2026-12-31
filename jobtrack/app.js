@@ -414,6 +414,30 @@ prioritySelect.setAttribute(
 });
 
 
+function setTheme(theme) {
+    document.body.classList.toggle(
+        "dark-mode",
+        theme === "dark"
+    );
+
+    localStorage.setItem("jobtrack_theme", theme);
+
+    document.getElementById("themeToggle").textContent =
+        theme === "dark" ? "Light Mode" : "Dark Mode";
+}
+
+document.getElementById("themeToggle")
+    .addEventListener("click", () => {
+        const isDark =
+            document.body.classList.contains("dark-mode");
+
+        setTheme(isDark ? "light" : "dark");
+    });
+
+setTheme(localStorage.getItem("jobtrack_theme") || "light");
+
+
+
 
 applicationList.addEventListener("click", event => {
     const button = event.target.closest("button[data-action]");

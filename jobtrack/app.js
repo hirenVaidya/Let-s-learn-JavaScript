@@ -367,7 +367,7 @@ function searchApplications(items) {
 
 function getFilteredApplications() {
     let result = searchApplications(applications);
-
+    result = filterByDate(result);
     const selectedStatus = filterStatus.value;
 
     if (selectedStatus !== "All") {
@@ -567,6 +567,63 @@ applicationList.addEventListener("change", event => {
     showToast("Status history updated.");
 });
 
+
+
+function filterByDate(items) {
+    const startDate = document.getElementById("startDate").value;
+    const endDate = document.getElementById("endDate").value;
+
+    return items.filter(application => {
+        const date = application.appliedDate;
+
+        if (startDate && date < startDate) return false;
+        if (endDate && date > endDate) return false;
+
+        return true;
+    });
+}
+
+document.getElementById("startDate")
+    .addEventListener("change", renderApplications);
+
+document.getElementById("endDate")
+    .addEventListener("change", renderApplications);
+
+
+let currentPage = 1;
+const pageSize = 5;
+
+function renderPagination(totalItems) {
+    const pagination = document.getElementById("pagination");
+    pagination.replaceChildren();
+
+    const totalPages = Math.ceil(totalItems / pageSize);
+
+    if (totalPages <= 1) return;
+
+    const previous = document.createElement("button");
+    previous.textContent = "Previous";
+    previous.disabled = currentPage === 1;
+
+    previous.addEventListener("click", () => {
+        currentPage--;
+        renderApplications();
+    });
+
+    const info = document.createElement("span");
+    info.textContent = `Page ${currentPage} of ${totalPages}`;
+
+    const next = document.createElement("button");
+    next.textContent = "Next";
+    next.disabled = currentPage === totalPages;
+
+    next.addEventListener("click", () => {
+        currentPage++;
+        renderApplications();
+    });
+
+    pagination.append(previous, info, next);
+}
 
 
 function initializeApp() {

@@ -375,6 +375,46 @@ favoriteButton.className = "secondary";
 
 
 
+if (button.dataset.action === "favorite") {
+    applications = applications.map(application =>
+        application.id === id
+            ? {
+                ...application,
+                favorite: !application.favorite
+            }
+            : application
+    );
+
+    saveApplications();
+    renderApplications();
+    showToast("Favourite updated.");
+}
+
+
+
+const prioritySelect = document.createElement("select");
+
+prioritySelect.dataset.action = "priority";
+
+prioritySelect.setAttribute(
+    "aria-label",
+    `Priority for ${application.company}`
+);
+
+["Low", "Medium", "High"].forEach(priority => {
+    const option = document.createElement("option");
+
+    option.value = priority;
+    option.textContent = `${priority} Priority`;
+
+    option.selected =
+        (application.priority || "Medium") === priority;
+
+    prioritySelect.appendChild(option);
+});
+
+
+
 applicationList.addEventListener("click", event => {
     const button = event.target.closest("button[data-action]");
 

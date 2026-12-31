@@ -259,26 +259,34 @@ function createApplicationCard(application) {
 function renderApplications() {
     applicationList.replaceChildren();
 
-    const filteredApplications = getFilteredApplications();
+    const filtered = getFilteredApplications();
+    const totalPages = Math.ceil(filtered.length / pageSize);
+
+    currentPage = Math.max(1, Math.min(currentPage, totalPages || 1));
+
+    const start = (currentPage - 1) * pageSize;
+    const visible = filtered.slice(start, start + pageSize);
 
     document.getElementById("resultCount").textContent =
-        `${filteredApplications.length} results`;
+        `${filtered.length} results`;
 
-    if (filteredApplications.length === 0) {
+    if (visible.length === 0) {
         const empty = document.createElement("p");
         empty.className = "empty-state";
         empty.textContent = "No applications found.";
         applicationList.appendChild(empty);
-    } else {
-        filteredApplications.forEach(application => {
-            applicationList.appendChild(
-                createApplicationCard(application)
-            );
-        });
     }
 
+    visible.forEach(application => {
+        applicationList.appendChild(
+            createApplicationCard(application)
+        );
+    });
+
+    renderPagination(filtered.length);
     renderStatistics();
 }
+
 
 
 applicationList.addEventListener("click", event => {

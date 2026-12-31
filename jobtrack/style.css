@@ -234,3 +234,23 @@ button.danger {
         flex-direction: column;
     }
 }
+body.dark-mode {
+    background: #111827;
+    color: #f9fafb;
+}
+
+body.dark-mode .panel,
+body.dark-mode .stat-card,
+body.dark-mode .application-card {
+    background: #1f2937;
+    color: #f9fafb;
+    border-color: #374151;
+}
+
+body.dark-mode input,
+body.dark-mode select,
+body.dark-mode textarea {
+    background: #374151;
+    color: white;
+    border-color: #64748b;
+}

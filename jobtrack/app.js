@@ -332,6 +332,36 @@ function renderApplications() {
 }
 
 
+function calculateSalaryAnalytics() {
+    const salaries = applications
+        .map(application => Number(application.salary))
+        .filter(salary => Number.isFinite(salary) && salary > 0);
+
+    const total = salaries.reduce(
+        (sum, salary) => sum + salary,
+        0
+    );
+
+    const average = salaries.length
+        ? total / salaries.length
+        : 0;
+
+    const highest = salaries.length
+        ? Math.max(...salaries)
+        : 0;
+
+    document.getElementById("averageSalary").textContent =
+        `${average.toFixed(2)} LPA`;
+
+    return {
+        total,
+        average,
+        highest,
+        count: salaries.length
+    };
+}
+
+
 
 applicationList.addEventListener("click", event => {
     const button = event.target.closest("button[data-action]");

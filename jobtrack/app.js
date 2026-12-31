@@ -470,6 +470,26 @@ document.addEventListener("keydown", event => {
 });
 
 
+function getApplicationAge(appliedDate) {
+    const start = new Date(appliedDate + "T00:00:00");
+    const today = new Date();
+
+    const difference = today.getTime() - start.getTime();
+
+    const days = Math.floor(
+        difference / (1000 * 60 * 60 * 24)
+    );
+
+    if (days < 0) return "Invalid date";
+
+    if (days === 0) return "Applied today";
+
+    if (days === 1) return "1 day ago";
+
+    return `${days} days ago`;
+}
+
+
 
 applicationList.addEventListener("click", event => {
     const button = event.target.closest("button[data-action]");

@@ -900,6 +900,7 @@ function renderPagination(totalItems) {
 
     pagination.append(previous, info, next);
 }
+let deletedApplication = null;
 if (button.dataset.action === "delete") {
     const application = applications.find(
         item => item.id === id
@@ -912,12 +913,37 @@ if (button.dataset.action === "delete") {
     applications = applications.filter(
         item => item.id !== id
     );
+    deletedApplication = applications.find(
+    app => app.id === id
+);
+
+applications = applications.filter(
+    app => app.id !== id
+);
+
+saveApplications();
+renderApplications();
+
+showToast("Application deleted. You can undo it.");
+
+
 
     saveApplications();
     renderApplications();
 
     showToast("Application deleted. You can undo it.");
 }
+
+function isDuplicateApplication(data) {
+    return applications.some(application =>
+        application.company.toLowerCase().trim() ===
+            data.company.toLowerCase().trim() &&
+        application.role.toLowerCase().trim() ===
+            data.role.toLowerCase().trim() &&
+        application.id !== editingId
+    );
+}
+
 function undoDelete() {
     if (!deletedApplication) {
         showToast("Nothing to restore.");

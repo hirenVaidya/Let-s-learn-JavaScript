@@ -966,31 +966,50 @@ checkbox.className = "application-checkbox";
 checkbox.value = application.id;
 
 card.prepend(checkbox);
-function bulkDeleteApplications() {
+
+
+function bulkUpdateStatus() {
     const selectedIds = [
         ...document.querySelectorAll(
             ".application-checkbox:checked"
         )
     ].map(checkbox => checkbox.value);
 
-    if (selectedIds.length === 0) {
-        showToast("Select applications first.");
+    const newStatus =
+        document.getElementById("bulkStatus").value;
+
+    if (!selectedIds.length || !newStatus) {
+        showToast("Select applications and a status.");
         return;
     }
 
-    applications = applications.filter(
-        application => !selectedIds.includes(application.id)
-    );
+    applications = applications.map(application => {
+        if (!selectedIds.includes(application.id)) {
+            return application;
+        }
+
+        return {
+            ...application,
+            status: newStatus,
+            statusHistory: [
+                ...(application.statusHistory || []),
+                {
+                    status: newStatus,
+                    changedAt: new Date().toISOString()
+                }
+            ]
+        };
+    });
 
     saveApplications();
     renderApplications();
 
-    showToast(`${selectedIds.length} applications deleted.`);
+    showToast("Statuses updated successfully!");
 }
 
 document
-    .getElementById("bulkDeleteButton")
-    .addEventListener("click", bulkDeleteApplications); 
+    .getElementById("bulkStatusButton")
+    .addEventListener("click", bulkUpdateStatus);
 
 function initializeApp() {
     loadApplications();

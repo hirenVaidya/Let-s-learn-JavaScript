@@ -1235,6 +1235,35 @@ Applied Date: ${application.appliedDate}
         console.error(error);
     }
 }
+
+function downloadApplicationReport() {
+    const report = {
+        generatedAt: new Date().toISOString(),
+        totalApplications: applications.length,
+        applications: applications
+    };
+
+    const blob = new Blob(
+        [JSON.stringify(report, null, 2)],
+        { type: "application/json" }
+    );
+
+    const url = URL.createObjectURL(blob);
+
+    const link = document.createElement("a");
+
+    link.href = url;
+    link.download = "jobtrack-report.json";
+
+    document.body.appendChild(link);
+
+    link.click();
+    link.remove();
+
+    URL.revokeObjectURL(url);
+
+    showToast("Report downloaded!");
+}
 function initializeApp() {
     loadApplications();
 

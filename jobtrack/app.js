@@ -1288,6 +1288,53 @@ function getInactiveApplications() {
 }
 
 console.table(getInactiveApplications());
+
+function generateDashboardInsights() {
+    const total = applications.length;
+
+    const interviews = applications.filter(
+        app => app.status === "Interview"
+    ).length;
+
+    const offers = applications.filter(
+        app => app.status === "Offer"
+    ).length;
+
+    const rejected = applications.filter(
+        app => app.status === "Rejected"
+    ).length;
+
+    const interviewRate = total
+        ? ((interviews / total) * 100).toFixed(1)
+        : 0;
+
+    const offerRate = total
+        ? ((offers / total) * 100).toFixed(1)
+        : 0;
+
+    const rejectionRate = total
+        ? ((rejected / total) * 100).toFixed(1)
+        : 0;
+
+    return {
+        totalApplications: total,
+        interviews,
+        offers,
+        rejected,
+        interviewRate: `${interviewRate}%`,
+        offerRate: `${offerRate}%`,
+        rejectionRate: `${rejectionRate}%`,
+        message:
+            offers > 0
+                ? "Congratulations! You have received an offer."
+                : interviews > 0
+                ? "Great! Keep preparing for your interviews."
+                : "Keep applying. Your next opportunity is waiting!"
+    };
+}
+
+console.table(generateDashboardInsights());
+
 function initializeApp() {
     loadApplications();
 

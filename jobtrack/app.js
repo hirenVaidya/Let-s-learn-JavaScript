@@ -1161,6 +1161,56 @@ function restoreFormDraft() {
 
 restoreFormDraft();    
 
+let deletedApplications = [];
+
+function moveToRecycleBin(id) {
+    const application = applications.find(
+        item => item.id === id
+    );
+
+    if (!application) return;
+
+    deletedApplications.push(application);
+
+    applications = applications.filter(
+        item => item.id !== id
+    );
+
+    saveApplications();
+
+    localStorage.setItem(
+        "jobtrack_recycle_bin",
+        JSON.stringify(deletedApplications)
+    );
+
+    renderApplications();
+}
+
+function restoreApplication(id) {
+    const application = deletedApplications.find(
+        item => item.id === id
+    );
+
+    if (!application) return;
+
+    applications.push(application);
+
+    deletedApplications = deletedApplications.filter(
+        item => item.id !== id
+    );
+
+    saveApplications();
+
+    localStorage.setItem(
+        "jobtrack_recycle_bin",
+        JSON.stringify(deletedApplications)
+    );
+
+    renderApplications();
+
+    showToast("Application restored!");
+}
+
 function initializeApp() {
     loadApplications();
 

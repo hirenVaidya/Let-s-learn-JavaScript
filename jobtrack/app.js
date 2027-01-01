@@ -900,7 +900,39 @@ function renderPagination(totalItems) {
 
     pagination.append(previous, info, next);
 }
+if (button.dataset.action === "delete") {
+    const application = applications.find(
+        item => item.id === id
+    );
 
+    if (!application) return;
+
+    deletedApplication = application;
+
+    applications = applications.filter(
+        item => item.id !== id
+    );
+
+    saveApplications();
+    renderApplications();
+
+    showToast("Application deleted. You can undo it.");
+}
+function undoDelete() {
+    if (!deletedApplication) {
+        showToast("Nothing to restore.");
+        return;
+    }
+
+    applications.push(deletedApplication);
+
+    deletedApplication = null;
+
+    saveApplications();
+    renderApplications();
+
+    showToast("Application restored successfully!");
+}
 
 function initializeApp() {
     loadApplications();

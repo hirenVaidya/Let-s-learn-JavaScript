@@ -1011,6 +1011,27 @@ document
     .getElementById("bulkStatusButton")
     .addEventListener("click", bulkUpdateStatus);
 
+
+function calculateCompletionPercentage() {
+    if (applications.length === 0) {
+        return 0;
+    }
+
+    const completed = applications.filter(
+        application =>
+            ["Offer", "Rejected"].includes(application.status)
+    ).length;
+
+    return Math.round(
+        (completed / applications.length) * 100
+    );
+}
+
+console.log(
+    "Completion:",
+    calculateCompletionPercentage() + "%"
+);    
+
 function initializeApp() {
     loadApplications();
 

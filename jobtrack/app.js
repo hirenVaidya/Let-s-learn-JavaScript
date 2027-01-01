@@ -1095,6 +1095,39 @@ function getRecentlyUpdatedApplications() {
 
 console.table(getRecentlyUpdatedApplications());
 
+function debounce(callback, delay = 1000) {
+    let timer;
+
+    return function (...args) {
+        clearTimeout(timer);
+
+        timer = setTimeout(() => {
+            callback(...args);
+        }, delay);
+    };
+}
+
+const notesInput =
+    document.getElementById("applicationNotes");
+
+const notesSaveStatus =
+    document.getElementById("notesSaveStatus");
+
+const saveNotes = debounce(value => {
+    localStorage.setItem("jobtrack_notes", value);
+
+    notesSaveStatus.textContent = "Notes saved!";
+}, 1000);
+
+notesInput.addEventListener("input", event => {
+    notesSaveStatus.textContent = "Saving...";
+
+    saveNotes(event.target.value);
+});
+
+notesInput.value =
+    localStorage.getItem("jobtrack_notes") || "";
+
 function initializeApp() {
     loadApplications();
 

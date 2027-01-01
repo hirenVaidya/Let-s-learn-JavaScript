@@ -1077,6 +1077,24 @@ companyGroups.forEach((items, company) => {
     console.log(company, items.length);
 });
 
+function getRecentlyUpdatedApplications() {
+    const sevenDaysAgo = new Date();
+
+    sevenDaysAgo.setDate(
+        sevenDaysAgo.getDate() - 7
+    );
+
+    return applications.filter(application => {
+        if (!application.updatedAt) {
+            return false;
+        }
+
+        return new Date(application.updatedAt) >= sevenDaysAgo;
+    });
+}
+
+console.table(getRecentlyUpdatedApplications());
+
 function initializeApp() {
     loadApplications();
 

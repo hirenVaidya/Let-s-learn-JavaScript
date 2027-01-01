@@ -1264,6 +1264,30 @@ function downloadApplicationReport() {
 
     showToast("Report downloaded!");
 }
+
+function getInactiveApplications() {
+    const today = new Date();
+
+    const fourteenDaysAgo = new Date();
+
+    fourteenDaysAgo.setDate(
+        today.getDate() - 14
+    );
+
+    return applications.filter(application => {
+        const lastUpdated = new Date(
+            application.updatedAt || application.appliedDate
+        );
+
+        return (
+            !Number.isNaN(lastUpdated.getTime()) &&
+            lastUpdated < fourteenDaysAgo &&
+            !["Offer", "Rejected"].includes(application.status)
+        );
+    });
+}
+
+console.table(getInactiveApplications());
 function initializeApp() {
     loadApplications();
 

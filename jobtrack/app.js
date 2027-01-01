@@ -959,6 +959,38 @@ function undoDelete() {
 
     showToast("Application restored successfully!");
 }
+const checkbox = document.createElement("input");
+
+checkbox.type = "checkbox";
+checkbox.className = "application-checkbox";
+checkbox.value = application.id;
+
+card.prepend(checkbox);
+function bulkDeleteApplications() {
+    const selectedIds = [
+        ...document.querySelectorAll(
+            ".application-checkbox:checked"
+        )
+    ].map(checkbox => checkbox.value);
+
+    if (selectedIds.length === 0) {
+        showToast("Select applications first.");
+        return;
+    }
+
+    applications = applications.filter(
+        application => !selectedIds.includes(application.id)
+    );
+
+    saveApplications();
+    renderApplications();
+
+    showToast(`${selectedIds.length} applications deleted.`);
+}
+
+document
+    .getElementById("bulkDeleteButton")
+    .addEventListener("click", bulkDeleteApplications); 
 
 function initializeApp() {
     loadApplications();

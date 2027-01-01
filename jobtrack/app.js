@@ -1210,7 +1210,31 @@ function restoreApplication(id) {
 
     showToast("Application restored!");
 }
+async function copyApplicationDetails(id) {
+    const application = applications.find(
+        item => item.id === id
+    );
 
+    if (!application) return;
+
+    const details = `
+Company: ${application.company}
+Role: ${application.role}
+Location: ${application.location || "Not specified"}
+Salary: ${application.salary || "Not specified"}
+Status: ${application.status}
+Applied Date: ${application.appliedDate}
+    `.trim();
+
+    try {
+        await navigator.clipboard.writeText(details);
+
+        showToast("Application details copied!");
+    } catch (error) {
+        showToast("Unable to copy details.");
+        console.error(error);
+    }
+}
 function initializeApp() {
     loadApplications();
 

@@ -1030,7 +1030,30 @@ function calculateCompletionPercentage() {
 console.log(
     "Completion:",
     calculateCompletionPercentage() + "%"
-);    
+);
+
+function generateMonthlyReport() {
+    return applications.reduce((report, application) => {
+        if (!application.appliedDate) {
+            return report;
+        }
+
+        const date = new Date(
+            application.appliedDate + "T00:00:00"
+        );
+
+        const month = date.toLocaleString("en-US", {
+            month: "long",
+            year: "numeric"
+        });
+
+        report[month] = (report[month] || 0) + 1;
+
+        return report;
+    }, {});
+}
+
+console.table(generateMonthlyReport());
 
 function initializeApp() {
     loadApplications();

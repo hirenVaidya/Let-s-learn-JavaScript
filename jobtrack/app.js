@@ -1055,6 +1055,28 @@ function generateMonthlyReport() {
 
 console.table(generateMonthlyReport());
 
+function groupApplicationsByCompany() {
+    const companyMap = new Map();
+
+    applications.forEach(application => {
+        const company = application.company;
+
+        if (!companyMap.has(company)) {
+            companyMap.set(company, []);
+        }
+
+        companyMap.get(company).push(application);
+    });
+
+    return companyMap;
+}
+
+const companyGroups = groupApplicationsByCompany();
+
+companyGroups.forEach((items, company) => {
+    console.log(company, items.length);
+});
+
 function initializeApp() {
     loadApplications();
 

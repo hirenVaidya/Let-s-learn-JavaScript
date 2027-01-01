@@ -1128,6 +1128,39 @@ notesInput.addEventListener("input", event => {
 notesInput.value =
     localStorage.getItem("jobtrack_notes") || "";
 
+const applicationFormElement =
+    document.getElementById("applicationForm");
+
+applicationFormElement.addEventListener("input", () => {
+    const formData = Object.fromEntries(
+        new FormData(applicationFormElement).entries()
+    );
+
+    localStorage.setItem(
+        "jobtrack_draft",
+        JSON.stringify(formData)
+    );
+});
+
+function restoreFormDraft() {
+    const savedDraft =
+        localStorage.getItem("jobtrack_draft");
+
+    if (!savedDraft) return;
+
+    const draft = JSON.parse(savedDraft);
+
+    Object.entries(draft).forEach(([key, value]) => {
+        const field = applicationFormElement.elements.namedItem(key);
+
+        if (field && field.type !== "file") {
+            field.value = value;
+        }
+    });
+}
+
+restoreFormDraft();    
+
 function initializeApp() {
     loadApplications();
 

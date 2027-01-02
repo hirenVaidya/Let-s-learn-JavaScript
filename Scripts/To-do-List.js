@@ -7,7 +7,7 @@ const myarray =[ {
 function rendorTolist(){
     let todolistHTML = '';
     
-    for (let i = 0; i< myarray.length; i++){
+    for (let i = 1; i< myarray.length; i++){
         const todoobject = myarray[i];
        // const name = todoobject.name;
        // const duedate = todoobject.duedate;
@@ -15,8 +15,8 @@ function rendorTolist(){
         const html = `
         <p>
             ${name} ${duedate}
-            <button onClick = "
-            todolistHTML.splice(${i},1);
+            <button onclick = "
+            myarray.splice(${i},1);
             rendorTolist();
         ">Delete</button>
         </p>`; //generating html

@@ -1,0 +1,40 @@
+.name-input-css{
+    margin-left: 10px;
+    margin-right: 10px;
+    border-radius: 0px;
+}
+.date-input-css{
+    margin-right: 10px;
+    border-radius: 0px;
+}
+.css-Add-button{
+    padding: 10px 10px;
+    padding-left: 20px;
+    padding-right: 20px;
+    background-color: green;
+    color: white;
+    border : none;
+    margin-left: 10px;
+
+}
+.css-delete-button{
+    padding: 10px 10px;
+    padding-left: 20px;
+    padding-right: 20px;
+    background-color: rgb(100, 2, 2);
+    color: white; 
+    border : none;
+    margin-left: 10px;
+    margin-top: 1px;
+}
+.css-input-one{
+    padding: 10px 10px;
+}
+.css-input-two{
+    padding: 10px 10px;
+}
+.todo-grid{
+    display: grid;
+    grid-template-columns: 200px 150px 100px;
+    text-align: center;
+}

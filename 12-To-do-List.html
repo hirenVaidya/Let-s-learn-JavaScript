@@ -2,28 +2,20 @@
 <html>
     <head>
     <title>Todo List</title>
-        <style> 
-        .css-Add-button{
-            padding-left: 10px;
-            padding-right: 10px;
-            margin-bottom: 10px;
-        }
-        .css-title{
-            font-family: Arial, Helvetica, sans-serif;
-        }  
-        </style>
+    <link rel="stylesheet" href="Styles/To-do-list.css">
     </head>
 <body>
     
     <p class="css-title">Todo List Practice 1</p>
-    <input placeholder="Todo name" class = 'js-name-input'>
-    <input type="date"class = 'js-due-date-input'> 
-    <button onclick="Addingtodolist();"class="css-Add-button">Add</button>
-    <div class = "js-todolist"></div>
-    
-    <p class="css-title">Todo List Practice 2</p>
+    <div class = "todo-grid">
+        <input placeholder="Todo name" class = 'js-name-input name-input-css'>
+        <input type="date"class = 'js-due-date-input date-input-css'> 
+        <button onclick="Addingtodolist();"class="css-Add-button">Add</button>
+    </div>    
+        <div class = "js-todolist todo-grid"></div>
+    <!-- <p class="css-title">Todo List Practice 2</p>
     <input placeholder="Todo name">
-    <button class="css-Add-button">Add</button>
+    <button class="css-Add-button">Add</button> -->
     
     <script src="Scripts/To-do-List.js"></script>     
 <body>

@@ -3,6 +3,7 @@
         <title>Advance Function</title>
         </head>
         <body>
+            <button onclick="" class = "js-button"> Click me</button>
             <script>
                 const arrowfunction = () => {
                     console.log('calling a Arrow function');
@@ -21,6 +22,12 @@
 
                   const arrowfunction4=() => 2+3;
                 console.log('Return the value with calling retun shortcut:  '+arrowfunction4());
+
+                const buttonElement = document.querySelector('.js-button');
+                buttonElement.addEventListener('click', () => {
+                    console.log('Button is clicked');
+                });
+
 
             </script>
         </body>
